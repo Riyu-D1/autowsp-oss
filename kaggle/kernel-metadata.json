@@ -1,0 +1,15 @@
+{
+  "id": "riyanshd1/autowsp-wsp-bench-gpu",
+  "title": "AutoWSP WSP-Bench (GPU)",
+  "code_file": "wsp_bench.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "riyanshd1/autowsp-src"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
