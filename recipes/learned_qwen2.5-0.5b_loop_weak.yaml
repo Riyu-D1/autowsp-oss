@@ -1,0 +1,13 @@
+model_family: qwen2.5-0.5b
+failure_types:
+- loop
+name: learned_qwen2.5-0.5b_loop_weak.yaml
+direction_source: pca
+tensor: self_attn.o_proj
+layer_center: 0.7781567509498505
+layer_width: 0.35450425188638673
+k: 242
+alpha: 1.2991585642167236
+strategy: null_proj
+null_protect: true
+note: learned by autowsp search on math500 (weak supervisor run)

@@ -1,0 +1,13 @@
+# MIT WSP result: Qwen3.5 thinking-mode attractor loops.
+# Edited the 64 down_proj columns writing most along u, in layers ~15-19
+# (55-80% depth), alpha 1.0, output-space projection.
+model_family: qwen3.5
+failure_types: [loop, thinking_loop]
+tensor: mlp.down_proj
+strategy: output_proj
+direction_source: diff_of_means
+layer_center: 0.675   # 55-80% depth
+layer_width: 0.25
+k: 64
+alpha: 1.0
+source: https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming
