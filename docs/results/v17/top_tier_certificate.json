@@ -1,0 +1,466 @@
+{
+  "schema": "top_tier_certificate/v1",
+  "generated_by": "autowsp.ship_cert",
+  "timestamp": "2026-12-04T00:12:33+0000",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "benchmark": "math500",
+  "seed": 0,
+  "splits": {
+    "train": 32,
+    "val": 16,
+    "test": 96
+  },
+  "fp16_reference": {
+    "accuracy": 0.2916666666666667,
+    "kl": 0.0008964555084028027,
+    "ppl": 21.909316511385562,
+    "state": "decode"
+  },
+  "buckets": {
+    "~2.5": {
+      "bucket": "~2.5",
+      "bpw_range": [
+        2.0,
+        3.25
+      ],
+      "n_applied": 7,
+      "n_external": 5,
+      "members": [
+        {
+          "method": "autowsp_v17_3bit",
+          "role": "autowsp",
+          "accuracy": 0.17708333333333334,
+          "kl": 0.8813437060876326,
+          "ppl": 48.07807425142896,
+          "linear_bpw": 3.138,
+          "linear_bpw_with_repair": 3.138
+        },
+        {
+          "method": "autowsp_v17_3bit_repair",
+          "role": "control",
+          "accuracy": 0.15625,
+          "kl": 0.7691943699663336,
+          "ppl": 48.141003758408736,
+          "linear_bpw": 3.138,
+          "linear_bpw_with_repair": 3.244
+        },
+        {
+          "method": "quant_hqq_2bit",
+          "role": "baseline",
+          "accuracy": 0.14583333333333334,
+          "kl": 9.03983584317294,
+          "ppl": 79308.88783553804,
+          "linear_bpw": 2.5,
+          "linear_bpw_with_repair": 2.5
+        },
+        {
+          "method": "quant_gptq_2bit",
+          "role": "baseline",
+          "accuracy": 0.10416666666666667,
+          "kl": 5.171305829828436,
+          "ppl": 1441.0157999670046,
+          "linear_bpw": 2.25,
+          "linear_bpw_with_repair": 2.25
+        },
+        {
+          "method": "quant_gptaq_2bit",
+          "role": "baseline",
+          "accuracy": 0.09375,
+          "kl": 6.325524243441495,
+          "ppl": 16376.37523605913,
+          "linear_bpw": 2.25,
+          "linear_bpw_with_repair": 2.25
+        },
+        {
+          "method": "quant_hqq_3bit",
+          "role": "baseline",
+          "accuracy": 0.08333333333333333,
+          "kl": 3.4445776505903765,
+          "ppl": 392.2681163555382,
+          "linear_bpw": 3.125,
+          "linear_bpw_with_repair": 3.125
+        },
+        {
+          "method": "quant_turboquant_2bit",
+          "role": "baseline",
+          "accuracy": 0.03125,
+          "kl": 5.530085650357333,
+          "ppl": 1754.360808133251,
+          "linear_bpw": 2.014,
+          "linear_bpw_with_repair": 2.014
+        }
+      ],
+      "external_methods": [
+        "quant_gptaq_2bit",
+        "quant_gptq_2bit",
+        "quant_hqq_2bit",
+        "quant_hqq_3bit",
+        "quant_turboquant_2bit"
+      ],
+      "control_methods": [
+        "autowsp_v17_3bit_repair"
+      ],
+      "champion": "autowsp_v17_3bit",
+      "autowsp_rank_overall": 1,
+      "autowsp_rank_vs_external": 1,
+      "autowsp_top3": true,
+      "autowsp_number1_vs_external": {
+        "accuracy": true,
+        "kl": true,
+        "ppl": true
+      },
+      "beats_all_external_on_kl": true,
+      "metrics": {
+        "accuracy": {
+          "best_autowsp": "autowsp_v17_3bit",
+          "value": 0.17708333333333334,
+          "autowsp_rank_overall": 1,
+          "autowsp_rank_vs_external": 1,
+          "autowsp_number1_vs_external": true,
+          "best_external": "quant_hqq_2bit",
+          "best_external_value": 0.14583333333333334,
+          "n_external": 5
+        },
+        "kl": {
+          "best_autowsp": "autowsp_v17_3bit",
+          "value": 0.8813437060876326,
+          "autowsp_rank_overall": 2,
+          "autowsp_rank_vs_external": 1,
+          "autowsp_number1_vs_external": true,
+          "best_external": "quant_hqq_3bit",
+          "best_external_value": 3.4445776505903765,
+          "n_external": 5
+        },
+        "ppl": {
+          "best_autowsp": "autowsp_v17_3bit",
+          "value": 48.07807425142896,
+          "autowsp_rank_overall": 1,
+          "autowsp_rank_vs_external": 1,
+          "autowsp_number1_vs_external": true,
+          "best_external": "quant_hqq_3bit",
+          "best_external_value": 392.2681163555382,
+          "n_external": 5
+        }
+      },
+      "comparisons": {
+        "quant_gptaq_2bit": {
+          "acc_diff": 0.08333333333333333,
+          "acc_diff_ci95": [
+            0.010416666666666666,
+            0.16666666666666666
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 4,
+            "c": 12,
+            "p": 0.076812744140625
+          }
+        },
+        "quant_gptq_2bit": {
+          "acc_diff": 0.07291666666666667,
+          "acc_diff_ci95": [
+            0.0,
+            0.14583333333333334
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 3,
+            "c": 10,
+            "p": 0.09228515625
+          }
+        },
+        "quant_hqq_2bit": {
+          "acc_diff": 0.03125,
+          "acc_diff_ci95": [
+            -0.041666666666666664,
+            0.10416666666666667
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 6,
+            "c": 9,
+            "p": 0.60723876953125
+          }
+        },
+        "quant_hqq_3bit": {
+          "acc_diff": 0.09375,
+          "acc_diff_ci95": [
+            0.020833333333333332,
+            0.16666666666666666
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 3,
+            "c": 12,
+            "p": 0.03515625
+          }
+        },
+        "quant_turboquant_2bit": {
+          "acc_diff": 0.14583333333333334,
+          "acc_diff_ci95": [
+            0.07291666666666667,
+            0.22916666666666666
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 2,
+            "c": 16,
+            "p": 0.001312255859375
+          }
+        }
+      },
+      "significant_vs": [
+        "quant_hqq_3bit",
+        "quant_turboquant_2bit"
+      ],
+      "significantly_worse_than": [],
+      "claim": "at ~2.5 repair-inclusive linear bpw, 7 applied methods (5 external):\n  AutoWSP accuracy leader `autowsp_v17_3bit` acc 0.177 ranks #1 of 7 applied and #1 vs the 5 external quantizers (best external `quant_hqq_2bit` 0.146); significant acc advantage over `quant_hqq_3bit`, `quant_turboquant_2bit` (paired McNemar p < 0.05).\n  on KL the best AutoWSP row `autowsp_v17_3bit` 0.8813 ranks #2 overall / #1 vs external (best external `quant_hqq_3bit` 3.4446).\n  on perplexity the best AutoWSP row `autowsp_v17_3bit` 48.078 ranks #1 overall / #1 vs external (best external `quant_hqq_3bit` 392.268).\n  every compressed row remains BELOW the unedited fp16 reference (acc 0.292, KL 0.0009) \u2014 no compressed-tier rank is a claim of fp16 parity."
+    },
+    "~4.25-4.5": {
+      "bucket": "~4.25-4.5",
+      "bpw_range": [
+        3.25,
+        4.625
+      ],
+      "n_applied": 6,
+      "n_external": 4,
+      "members": [
+        {
+          "method": "autowsp_v17_4bit",
+          "role": "autowsp",
+          "accuracy": 0.21875,
+          "kl": 0.07743089442903345,
+          "ppl": 26.78865829006812,
+          "linear_bpw": 4.25,
+          "linear_bpw_with_repair": 4.25
+        },
+        {
+          "method": "autowsp_v17_4bit_repair",
+          "role": "control",
+          "accuracy": 0.20833333333333334,
+          "kl": 0.0729804282838648,
+          "ppl": 26.61691077312464,
+          "linear_bpw": 4.25,
+          "linear_bpw_with_repair": 4.497
+        },
+        {
+          "method": "quant_gptq_4bit",
+          "role": "baseline",
+          "accuracy": 0.1875,
+          "kl": 1.013684164394032,
+          "ppl": 27.796753997232923,
+          "linear_bpw": 4.25,
+          "linear_bpw_with_repair": 4.25
+        },
+        {
+          "method": "quant_hqq_4bit",
+          "role": "baseline",
+          "accuracy": 0.17708333333333334,
+          "kl": 0.380664047869769,
+          "ppl": 21.78444975579115,
+          "linear_bpw": 4.5,
+          "linear_bpw_with_repair": 4.5
+        },
+        {
+          "method": "quant_turboquant_4bit",
+          "role": "baseline",
+          "accuracy": 0.16666666666666666,
+          "kl": 1.1171418970281428,
+          "ppl": 24.171765186139883,
+          "linear_bpw": 4.014,
+          "linear_bpw_with_repair": 4.014
+        },
+        {
+          "method": "quant_gptaq_4bit",
+          "role": "baseline",
+          "accuracy": 0.13541666666666666,
+          "kl": 0.9752615798603405,
+          "ppl": 25.94193517591459,
+          "linear_bpw": 4.25,
+          "linear_bpw_with_repair": 4.25
+        }
+      ],
+      "external_methods": [
+        "quant_gptaq_4bit",
+        "quant_gptq_4bit",
+        "quant_hqq_4bit",
+        "quant_turboquant_4bit"
+      ],
+      "control_methods": [
+        "autowsp_v17_4bit_repair"
+      ],
+      "champion": "autowsp_v17_4bit",
+      "autowsp_rank_overall": 1,
+      "autowsp_rank_vs_external": 1,
+      "autowsp_top3": true,
+      "autowsp_number1_vs_external": {
+        "accuracy": true,
+        "kl": true,
+        "ppl": false
+      },
+      "beats_all_external_on_kl": true,
+      "metrics": {
+        "accuracy": {
+          "best_autowsp": "autowsp_v17_4bit",
+          "value": 0.21875,
+          "autowsp_rank_overall": 1,
+          "autowsp_rank_vs_external": 1,
+          "autowsp_number1_vs_external": true,
+          "best_external": "quant_gptq_4bit",
+          "best_external_value": 0.1875,
+          "n_external": 4
+        },
+        "kl": {
+          "best_autowsp": "autowsp_v17_4bit",
+          "value": 0.07743089442903345,
+          "autowsp_rank_overall": 2,
+          "autowsp_rank_vs_external": 1,
+          "autowsp_number1_vs_external": true,
+          "best_external": "quant_hqq_4bit",
+          "best_external_value": 0.380664047869769,
+          "n_external": 4
+        },
+        "ppl": {
+          "best_autowsp": "autowsp_v17_4bit",
+          "value": 26.78865829006812,
+          "autowsp_rank_overall": 5,
+          "autowsp_rank_vs_external": 4,
+          "autowsp_number1_vs_external": false,
+          "best_external": "quant_hqq_4bit",
+          "best_external_value": 21.78444975579115,
+          "n_external": 4
+        }
+      },
+      "comparisons": {
+        "quant_gptaq_4bit": {
+          "acc_diff": 0.08333333333333333,
+          "acc_diff_ci95": [
+            0.0,
+            0.17708333333333334
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 6,
+            "c": 14,
+            "p": 0.11531829833984375
+          }
+        },
+        "quant_gptq_4bit": {
+          "acc_diff": 0.03125,
+          "acc_diff_ci95": [
+            -0.041666666666666664,
+            0.11458333333333333
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 6,
+            "c": 9,
+            "p": 0.60723876953125
+          }
+        },
+        "quant_hqq_4bit": {
+          "acc_diff": 0.041666666666666664,
+          "acc_diff_ci95": [
+            -0.07291666666666667,
+            0.15625
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 12,
+            "c": 16,
+            "p": 0.5715881884098053
+          }
+        },
+        "quant_turboquant_4bit": {
+          "acc_diff": 0.052083333333333336,
+          "acc_diff_ci95": [
+            -0.041666666666666664,
+            0.14583333333333334
+          ],
+          "n_paired": 96,
+          "mcnemar": {
+            "b": 8,
+            "c": 13,
+            "p": 0.38331031799316406
+          }
+        }
+      },
+      "significant_vs": [],
+      "significantly_worse_than": [],
+      "claim": "at ~4.25-4.5 repair-inclusive linear bpw, 6 applied methods (4 external):\n  AutoWSP accuracy leader `autowsp_v17_4bit` acc 0.219 ranks #1 of 6 applied and #1 vs the 4 external quantizers (best external `quant_gptq_4bit` 0.188); NO acc advantage over any external method reaches significance (all paired McNemar p > 0.05).\n  on KL the best AutoWSP row `autowsp_v17_4bit` 0.0774 ranks #2 overall / #1 vs external (best external `quant_hqq_4bit` 0.3807).\n  on perplexity the best AutoWSP row `autowsp_v17_4bit` 26.789 ranks #5 overall / #4 vs external (best external `quant_hqq_4bit` 21.784).\n  every compressed row remains BELOW the unedited fp16 reference (acc 0.292, KL 0.0009) \u2014 no compressed-tier rank is a claim of fp16 parity."
+    },
+    "~4.75-5.0": {
+      "bucket": "~4.75-5.0",
+      "bpw_range": [
+        4.625,
+        5.375
+      ],
+      "n_applied": 1,
+      "n_external": 0,
+      "members": [
+        {
+          "method": "autowsp_gptaq_med_4bit",
+          "role": "autowsp",
+          "accuracy": 0.25,
+          "kl": 0.13152572241696445,
+          "ppl": 21.74584867960798,
+          "linear_bpw": 4.25,
+          "linear_bpw_with_repair": 5.333
+        }
+      ],
+      "external_methods": [],
+      "control_methods": [],
+      "champion": "autowsp_gptaq_med_4bit",
+      "autowsp_rank_overall": 1,
+      "autowsp_rank_vs_external": null,
+      "autowsp_top3": true,
+      "autowsp_number1_vs_external": {
+        "accuracy": false,
+        "kl": false,
+        "ppl": false
+      },
+      "beats_all_external_on_kl": false,
+      "metrics": {
+        "accuracy": {
+          "best_autowsp": "autowsp_gptaq_med_4bit",
+          "value": 0.25,
+          "autowsp_rank_overall": 1,
+          "autowsp_rank_vs_external": null,
+          "autowsp_number1_vs_external": false,
+          "best_external": null,
+          "best_external_value": null,
+          "n_external": 0
+        },
+        "kl": {
+          "best_autowsp": "autowsp_gptaq_med_4bit",
+          "value": 0.13152572241696445,
+          "autowsp_rank_overall": 1,
+          "autowsp_rank_vs_external": null,
+          "autowsp_number1_vs_external": false,
+          "best_external": null,
+          "best_external_value": null,
+          "n_external": 0
+        },
+        "ppl": {
+          "best_autowsp": "autowsp_gptaq_med_4bit",
+          "value": 21.74584867960798,
+          "autowsp_rank_overall": 1,
+          "autowsp_rank_vs_external": null,
+          "autowsp_number1_vs_external": false,
+          "best_external": null,
+          "best_external_value": null,
+          "n_external": 0
+        }
+      },
+      "comparisons": {},
+      "significant_vs": [],
+      "significantly_worse_than": [],
+      "claim": "at ~4.75-5.0 repair-inclusive linear bpw, 1 applied methods (0 external):\n  AutoWSP accuracy leader `autowsp_gptaq_med_4bit` acc 0.250 ranks #1 of 1 applied.\n  on KL the best AutoWSP row `autowsp_gptaq_med_4bit` 0.1315 ranks #1 overall.\n  on perplexity the best AutoWSP row `autowsp_gptaq_med_4bit` 21.746 ranks #1 overall.\n  every compressed row remains BELOW the unedited fp16 reference (acc 0.292, KL 0.0009) \u2014 no compressed-tier rank is a claim of fp16 parity."
+    }
+  },
+  "headline": "autowsp_v17_4bit",
+  "verdict": {
+    "autowsp_number1_vs_external_on_accuracy": true,
+    "note": "rank claims only \u2014 significance and the hard autowsp_certified_win gate are separate; 'external' excludes AutoWSP methods, matched controls and the unedited fp16 reference"
+  }
+}

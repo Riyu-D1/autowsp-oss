@@ -1,0 +1,43 @@
+{"t": 0.0, "event": "phase", "phase": "compress", "deadline_epoch": 1796349939.4, "budget_h": 4.0}
+{"t": 0.3, "event": "device", "device": "cuda", "gpu": "Tesla T4", "cuda": true, "dtype": "torch.bfloat16"}
+{"t": 0.3, "event": "model_load", "model": "Qwen/Qwen2.5-0.5B"}
+{"t": 33.4, "event": "model_loaded", "model": "Qwen/Qwen2.5-0.5B", "device": "cuda", "dtype": "torch.bfloat16"}
+{"t": 37.3, "event": "splits", "train": 32, "val": 16, "test": 96, "methods": ["unedited", "autowsp_v17_4bit", "autowsp_v17_4bit_repair", "autowsp_v17_3bit", "autowsp_v17_3bit_repair", "quant_hqq_3bit", "autowsp_gptaq_med_4bit", "autowsp_quant_repair", "quant_gptaq_4bit", "quant_gptq_4bit", "quant_hqq_4bit", "quant_hqq_2bit", "quant_turboquant_4bit", "quant_turboquant_2bit", "autowsp_quant_repair_free", "quant_gptq_2bit", "quant_gptaq_2bit"], "trials": 24, "lane": "compress", "method_budget_s": 1800.0}
+{"t": 41.6, "event": "eta", "seconds": 18011, "hours": 5.0, "note": "rough decode-token extrapolation; first method timings refine it"}
+{"t": 148.4, "event": "method", "name": "unedited", "phase": "prepared", "vram_alloc_mb": 1005.9, "vram_peak_mb": 1005.9, "vram_reserved_mb": 1063.3, "rss_mb": 2298.6, "rss_peak_mb": 12820.9}
+{"t": 542.6, "event": "method", "name": "autowsp_v17_4bit", "phase": "prepared", "vram_alloc_mb": 1003.7, "vram_peak_mb": 5146.1, "vram_reserved_mb": 1677.7, "rss_mb": 5855.5, "rss_peak_mb": 14843.1}
+{"t": 569.6, "event": "method", "name": "autowsp_v17_4bit_repair", "phase": "prepared", "vram_alloc_mb": 1003.7, "vram_peak_mb": 2118.6, "vram_reserved_mb": 1677.7, "rss_mb": 3319.0, "rss_peak_mb": 14843.1}
+{"t": 895.8, "event": "method", "name": "autowsp_v17_3bit", "phase": "prepared", "vram_alloc_mb": 1006.3, "vram_peak_mb": 5141.2, "vram_reserved_mb": 2193.6, "rss_mb": 6329.2, "rss_peak_mb": 15073.8}
+{"t": 922.3, "event": "method", "name": "autowsp_v17_3bit_repair", "phase": "prepared", "vram_alloc_mb": 1006.3, "vram_peak_mb": 2121.3, "vram_reserved_mb": 2193.6, "rss_mb": 3675.9, "rss_peak_mb": 15073.8}
+{"t": 929.1, "event": "method", "name": "quant_hqq_3bit", "phase": "prepared", "vram_alloc_mb": 1006.3, "vram_peak_mb": 1117.7, "vram_reserved_mb": 2193.6, "rss_mb": 3677.3, "rss_peak_mb": 15073.8}
+{"t": 1252.5, "event": "method", "name": "autowsp_gptaq_med_4bit", "phase": "prepared", "vram_alloc_mb": 1005.5, "vram_peak_mb": 5139.3, "vram_reserved_mb": 2455.8, "rss_mb": 7097.6, "rss_peak_mb": 15923.8}
+{"t": 1275.7, "event": "method", "name": "autowsp_quant_repair", "phase": "prepared", "vram_alloc_mb": 1005.5, "vram_peak_mb": 2120.4, "vram_reserved_mb": 2455.8, "rss_mb": 4439.6, "rss_peak_mb": 15923.8}
+{"t": 1565.4, "event": "method", "name": "quant_gptaq_4bit", "phase": "prepared", "vram_alloc_mb": 1007.3, "vram_peak_mb": 5138.0, "vram_reserved_mb": 2063.6, "rss_mb": 4812.8, "rss_peak_mb": 16440.2}
+{"t": 1794.4, "event": "method", "name": "quant_gptq_4bit", "phase": "prepared", "vram_alloc_mb": 1011.8, "vram_peak_mb": 3056.3, "vram_reserved_mb": 1998.6, "rss_mb": 5184.7, "rss_peak_mb": 16440.2}
+{"t": 1800.8, "event": "method", "name": "quant_hqq_4bit", "phase": "prepared", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1125.0, "vram_reserved_mb": 1998.6, "rss_mb": 5184.7, "rss_peak_mb": 16440.2}
+{"t": 1807.3, "event": "method", "name": "quant_hqq_2bit", "phase": "prepared", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1125.0, "vram_reserved_mb": 1998.6, "rss_mb": 5184.7, "rss_peak_mb": 16440.2}
+{"t": 1892.1, "event": "method", "name": "quant_turboquant_4bit", "phase": "prepared", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1712.2, "vram_reserved_mb": 1998.6, "rss_mb": 7857.8, "rss_peak_mb": 16440.2}
+{"t": 1898.6, "event": "method", "name": "quant_turboquant_2bit", "phase": "prepared", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1293.8, "vram_reserved_mb": 1998.6, "rss_mb": 7857.8, "rss_peak_mb": 16440.2}
+{"t": 1922.9, "event": "method", "name": "autowsp_quant_repair_free", "phase": "prepared", "vram_alloc_mb": 1011.8, "vram_peak_mb": 2126.7, "vram_reserved_mb": 1998.6, "rss_mb": 8310.4, "rss_peak_mb": 16440.2}
+{"t": 2172.2, "event": "method", "name": "quant_gptq_2bit", "phase": "prepared", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1948.9, "vram_reserved_mb": 1998.6, "rss_mb": 8695.7, "rss_peak_mb": 18841.2}
+{"t": 2496.9, "event": "method", "name": "quant_gptaq_2bit", "phase": "prepared", "vram_alloc_mb": 1011.8, "vram_peak_mb": 3041.9, "vram_reserved_mb": 1998.6, "rss_mb": 9057.4, "rss_peak_mb": 20914.3}
+{"t": 2782.5, "event": "method", "name": "unedited", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 9058.7, "rss_peak_mb": 20914.3}
+{"t": 3076.4, "event": "method", "name": "autowsp_v17_4bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 9059.6, "rss_peak_mb": 20914.3}
+{"t": 3378.5, "event": "method", "name": "autowsp_v17_4bit_repair", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 8679.2, "rss_peak_mb": 20914.3}
+{"t": 3676.5, "event": "method", "name": "autowsp_v17_3bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 8679.3, "rss_peak_mb": 20914.3}
+{"t": 3977.2, "event": "method", "name": "autowsp_v17_3bit_repair", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 8314.1, "rss_peak_mb": 20914.3}
+{"t": 4278.8, "event": "method", "name": "quant_hqq_3bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 8314.2, "rss_peak_mb": 20914.3}
+{"t": 4580.4, "event": "method", "name": "autowsp_gptaq_med_4bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 8264.8, "rss_peak_mb": 20914.3}
+{"t": 4882.7, "event": "method", "name": "autowsp_quant_repair", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 7652.1, "rss_peak_mb": 20914.3}
+{"t": 5182.0, "event": "method", "name": "quant_gptaq_4bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 7280.6, "rss_peak_mb": 20914.3}
+{"t": 5482.5, "event": "method", "name": "quant_gptq_4bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 6908.6, "rss_peak_mb": 20914.3}
+{"t": 5784.6, "event": "method", "name": "quant_hqq_4bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 6908.7, "rss_peak_mb": 20914.3}
+{"t": 6084.7, "event": "method", "name": "quant_hqq_2bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 6909.0, "rss_peak_mb": 20914.3}
+{"t": 6387.8, "event": "method", "name": "quant_turboquant_4bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1712.2, "vram_reserved_mb": 1998.6, "rss_mb": 6909.3, "rss_peak_mb": 20914.3}
+{"t": 6690.3, "event": "method", "name": "quant_turboquant_2bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 6909.5, "rss_peak_mb": 20914.3}
+{"t": 6995.2, "event": "method", "name": "autowsp_quant_repair_free", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 6667.9, "rss_peak_mb": 20914.3}
+{"t": 7293.0, "event": "method", "name": "quant_gptq_2bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 6296.3, "rss_peak_mb": 20914.3}
+{"t": 7591.5, "event": "method", "name": "quant_gptaq_2bit", "phase": "scored", "vram_alloc_mb": 1011.8, "vram_peak_mb": 1357.6, "vram_reserved_mb": 1998.6, "rss_mb": 5924.4, "rss_peak_mb": 20914.3}
+{"t": 7614.0, "event": "report_written", "report": "/kaggle/working/bench_compress/bench_report.json", "table": "/kaggle/working/bench_compress/bench_table.md", "eval_manifest": "/kaggle/working/bench_compress/eval_manifest.json", "competitor_manifest": "/kaggle/working/bench_compress/competitor_manifest.json", "certified": "/kaggle/working/bench_compress/certified.json", "human_audit": "/kaggle/working/bench_compress/human_audit.json", "top_tier_certificate": "/kaggle/working/bench_compress/top_tier_certificate.json", "top_tier_certificate_md": "/kaggle/working/bench_compress/top_tier_certificate.md"}
+{"t": 7614.0, "event": "bench_done", "model": "Qwen/Qwen2.5-0.5B", "wall_clock_s": 7572.3, "autowsp_best": "autowsp_quant_repair", "beats_all": false, "certified_win": false}
+{"t": 7614.0, "event": "all_done", "total_s": 7614.0}
