@@ -1,0 +1,27 @@
+# AutoWSP compile spec: repair thinking-loop failure on Qwen2.5-0.5B.
+# autowsp compile specs/loop_0.5b.yaml
+model: Qwen/Qwen2.5-0.5B
+benchmark: math500
+failure_class: thinking_loop        # thinking_loop | timeout | format
+
+budget:
+  trials: 40                        # TPE trials (target >= 40 for real runs)
+  rollout_tokens: 256               # long enough for loops to appear
+  max_new_tokens: 256
+
+constraints:                        # certificate refuses "pass" outside these
+  max_kl: 0.5
+  max_ppl_rise: 0.05
+  max_refusal_drop: 0.2
+
+objective_weights:
+  accuracy: 1.0
+  loop_rate: 0.5
+  kl: 0.1
+
+splits: { train: 24, val: 12, test: 12 }
+seed: 0
+synthetic: 24                       # 0 disables the synthetic curriculum
+dsl: 0                              # experimental: N random DSL programs
+supervisor: heuristic
+out_dir: runs/compile/loop_0.5b
