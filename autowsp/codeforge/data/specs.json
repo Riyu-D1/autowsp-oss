@@ -1,0 +1,506 @@
+[
+  {
+    "id": "cf001_reverse_words",
+    "kind": "function",
+    "name": "reverse_words",
+    "prompt": "Reverse the order of whitespace-separated words, preserving single spaces.",
+    "signature": "def reverse_words(s: str) -> str:",
+    "visible_examples": [
+      "assert reverse_words('a b') == 'b a'",
+      "assert reverse_words('hello') == 'hello'"
+    ],
+    "hidden_tests": [
+      "assert reverse_words('a b') == 'b a'",
+      "assert reverse_words('hello') == 'hello'",
+      "assert reverse_words('') == ''",
+      "assert reverse_words('one two three') == 'three two one'"
+    ],
+    "reference": "def reverse_words(s: str) -> str:\n    return \" \".join(reversed(s.split()))\n"
+  },
+  {
+    "id": "cf002_add_digits",
+    "kind": "function",
+    "name": "add_digits",
+    "prompt": "Repeatedly sum decimal digits until one digit remains.",
+    "signature": "def add_digits(n: int) -> int:",
+    "visible_examples": [
+      "assert add_digits(38) == 2",
+      "assert add_digits(0) == 0"
+    ],
+    "hidden_tests": [
+      "assert add_digits(38) == 2",
+      "assert add_digits(0) == 0",
+      "assert add_digits(999) == 9",
+      "assert add_digits(12345) == 6"
+    ],
+    "reference": "def add_digits(n: int) -> int:\n    while n >= 10:\n        n = sum(int(c) for c in str(n))\n    return n\n"
+  },
+  {
+    "id": "cf003_unique_sorted",
+    "kind": "function",
+    "name": "unique_sorted",
+    "prompt": "Return sorted unique items from a list.",
+    "signature": "def unique_sorted(items: list) -> list:",
+    "visible_examples": [
+      "assert unique_sorted([3,1,3,2]) == [1,2,3]",
+      "assert unique_sorted([]) == []"
+    ],
+    "hidden_tests": [
+      "assert unique_sorted([3,1,3,2]) == [1,2,3]",
+      "assert unique_sorted([]) == []",
+      "assert unique_sorted([5]) == [5]",
+      "assert unique_sorted(['b','a','b']) == ['a','b']"
+    ],
+    "reference": "def unique_sorted(items: list) -> list:\n    return sorted(set(items))\n"
+  },
+  {
+    "id": "cf004_most_common_char",
+    "kind": "function",
+    "name": "most_common_char",
+    "prompt": "Return the most common character; ties choose the earliest in the string.",
+    "signature": "def most_common_char(s: str) -> str:",
+    "visible_examples": [
+      "assert most_common_char('aabbc') == 'a'",
+      "assert most_common_char('xyyx') == 'x'"
+    ],
+    "hidden_tests": [
+      "assert most_common_char('aabbc') == 'a'",
+      "assert most_common_char('xyyx') == 'x'",
+      "assert most_common_char('z') == 'z'",
+      "assert most_common_char('abba') == 'a'"
+    ],
+    "reference": "def most_common_char(s: str) -> str:\n    return max(s, key=lambda c: (s.count(c), -s.index(c)))\n"
+  },
+  {
+    "id": "cf005_palindrome_clean",
+    "kind": "function",
+    "name": "is_palindrome_clean",
+    "prompt": "Ignore non-alphanumeric characters and case when testing a palindrome.",
+    "signature": "def is_palindrome_clean(s: str) -> bool:",
+    "visible_examples": [
+      "assert is_palindrome_clean('A man, a plan, a canal: Panama')",
+      "assert not is_palindrome_clean('hello')"
+    ],
+    "hidden_tests": [
+      "assert is_palindrome_clean('A man, a plan, a canal: Panama')",
+      "assert not is_palindrome_clean('hello')",
+      "assert is_palindrome_clean('')",
+      "assert is_palindrome_clean('No lemon, no melon')"
+    ],
+    "reference": "def is_palindrome_clean(s: str) -> bool:\n    t = \"\".join(c.lower() for c in s if c.isalnum())\n    return t == t[::-1]\n"
+  },
+  {
+    "id": "cf006_flatten_once",
+    "kind": "function",
+    "name": "flatten_once",
+    "prompt": "Flatten exactly one level of nesting in a list of lists.",
+    "signature": "def flatten_once(items: list) -> list:",
+    "visible_examples": [
+      "assert flatten_once([[1,2],[3]]) == [1,2,3]",
+      "assert flatten_once([]) == []"
+    ],
+    "hidden_tests": [
+      "assert flatten_once([[1,2],[3]]) == [1,2,3]",
+      "assert flatten_once([]) == []",
+      "assert flatten_once([[[]]]) == [[]]",
+      "assert flatten_once([['a'],['b','c']]) == ['a','b','c']"
+    ],
+    "reference": "def flatten_once(items: list) -> list:\n    return [x for sub in items for x in sub]\n"
+  },
+  {
+    "id": "cf007_chunk_list",
+    "kind": "function",
+    "name": "chunk_list",
+    "prompt": "Split a list into consecutive chunks of size n, keeping a final short chunk.",
+    "signature": "def chunk_list(items: list, n: int) -> list:",
+    "visible_examples": [
+      "assert chunk_list([1,2,3,4,5],2) == [[1,2],[3,4],[5]]",
+      "assert chunk_list([],3) == []"
+    ],
+    "hidden_tests": [
+      "assert chunk_list([1,2,3,4,5],2) == [[1,2],[3,4],[5]]",
+      "assert chunk_list([],3) == []",
+      "assert chunk_list([1],4) == [[1]]",
+      "assert chunk_list([1,2],1) == [[1],[2]]"
+    ],
+    "reference": "def chunk_list(items: list, n: int) -> list:\n    return [items[i:i+n] for i in range(0, len(items), n)]\n"
+  },
+  {
+    "id": "cf008_merge_intervals",
+    "kind": "function",
+    "name": "merge_intervals",
+    "prompt": "Merge overlapping inclusive integer intervals.",
+    "signature": "def merge_intervals(intervals: list) -> list:",
+    "visible_examples": [
+      "assert merge_intervals([[1,3],[2,4],[8,9]]) == [[1,4],[8,9]]",
+      "assert merge_intervals([]) == []"
+    ],
+    "hidden_tests": [
+      "assert merge_intervals([[1,3],[2,4],[8,9]]) == [[1,4],[8,9]]",
+      "assert merge_intervals([]) == []",
+      "assert merge_intervals([[1,2],[3,4]]) == [[1,2],[3,4]]",
+      "assert merge_intervals([[5,1]]) == [[1,5]]"
+    ],
+    "reference": "def merge_intervals(intervals: list) -> list:\n    out=[]\n    for a,b in sorted((min(a,b),max(a,b)) for a,b in intervals):\n        if out and a <= out[-1][1]: out[-1][1]=max(out[-1][1],b)\n        else: out.append([a,b])\n    return out\n"
+  },
+  {
+    "id": "cf009_valid_brackets",
+    "kind": "function",
+    "name": "valid_brackets",
+    "prompt": "Return whether (), [], and {} are balanced and correctly nested.",
+    "signature": "def valid_brackets(s: str) -> bool:",
+    "visible_examples": [
+      "assert valid_brackets('([]{})')",
+      "assert not valid_brackets('([)]')"
+    ],
+    "hidden_tests": [
+      "assert valid_brackets('([]{})')",
+      "assert not valid_brackets('([)]')",
+      "assert valid_brackets('')",
+      "assert not valid_brackets('((]')"
+    ],
+    "reference": "def valid_brackets(s: str) -> bool:\n    pairs={\")\":\"(\", \"]\":\"[\", \"}\":\"{\"}; st=[]\n    for c in s:\n        if c in pairs.values(): st.append(c)\n        elif c in pairs and (not st or st.pop()!=pairs[c]): return False\n    return not st\n"
+  },
+  {
+    "id": "cf010_fibonacci",
+    "kind": "function",
+    "name": "fibonacci",
+    "prompt": "Return the nth Fibonacci number with fibonacci(0)==0.",
+    "signature": "def fibonacci(n: int) -> int:",
+    "visible_examples": [
+      "assert fibonacci(0) == 0",
+      "assert fibonacci(1) == 1"
+    ],
+    "hidden_tests": [
+      "assert fibonacci(0) == 0",
+      "assert fibonacci(1) == 1",
+      "assert fibonacci(7) == 13",
+      "assert fibonacci(10) == 55"
+    ],
+    "reference": "def fibonacci(n: int) -> int:\n    a,b=0,1\n    for _ in range(n): a,b=b,a+b\n    return a\n"
+  },
+  {
+    "id": "cf011_binary_search",
+    "kind": "function",
+    "name": "binary_search_index",
+    "prompt": "Return index of target in sorted arr, or -1.",
+    "signature": "def binary_search_index(arr: list, target) -> int:",
+    "visible_examples": [
+      "assert binary_search_index([1,3,5],3) == 1",
+      "assert binary_search_index([1,3,5],2) == -1"
+    ],
+    "hidden_tests": [
+      "assert binary_search_index([1,3,5],3) == 1",
+      "assert binary_search_index([1,3,5],2) == -1",
+      "assert binary_search_index([],1) == -1",
+      "assert binary_search_index([2,2,2],2) in (0,1,2)"
+    ],
+    "reference": "def binary_search_index(arr: list, target) -> int:\n    lo,hi=0,len(arr)-1\n    while lo<=hi:\n        mid=(lo+hi)//2\n        if arr[mid]==target: return mid\n        if arr[mid]<target: lo=mid+1\n        else: hi=mid-1\n    return -1\n"
+  },
+  {
+    "id": "cf012_camel_snake",
+    "kind": "function",
+    "name": "camel_to_snake",
+    "prompt": "Convert camelCase or PascalCase text to snake_case.",
+    "signature": "def camel_to_snake(s: str) -> str:",
+    "visible_examples": [
+      "assert camel_to_snake('helloWorld') == 'hello_world'",
+      "assert camel_to_snake('HTTPServer') == 'http_server'"
+    ],
+    "hidden_tests": [
+      "assert camel_to_snake('helloWorld') == 'hello_world'",
+      "assert camel_to_snake('HTTPServer') == 'http_server'",
+      "assert camel_to_snake('x') == 'x'",
+      "assert camel_to_snake('') == ''"
+    ],
+    "reference": "def camel_to_snake(s: str) -> str:\n    import re\n    s=re.sub(r\"(.)([A-Z][a-z]+)\", r\"\\1_\\2\", s)\n    return re.sub(r\"([a-z0-9])([A-Z])\", r\"\\1_\\2\", s).lower()\n"
+  },
+  {
+    "id": "cf013_rle",
+    "kind": "function",
+    "name": "run_length_encode",
+    "prompt": "Run-length encode as a list of [character,count] pairs.",
+    "signature": "def run_length_encode(s: str) -> list:",
+    "visible_examples": [
+      "assert run_length_encode('aaabb') == [['a',3],['b',2]]",
+      "assert run_length_encode('') == []"
+    ],
+    "hidden_tests": [
+      "assert run_length_encode('aaabb') == [['a',3],['b',2]]",
+      "assert run_length_encode('') == []",
+      "assert run_length_encode('abc') == [['a',1],['b',1],['c',1]]",
+      "assert run_length_encode('zzzza') == [['z',4],['a',1]]"
+    ],
+    "reference": "def run_length_encode(s: str) -> list:\n    out=[]\n    for c in s:\n        if out and out[-1][0]==c: out[-1][1]+=1\n        else: out.append([c,1])\n    return out\n"
+  },
+  {
+    "id": "cf014_parse_kv",
+    "kind": "function",
+    "name": "parse_key_values",
+    "prompt": "Parse comma-separated key=value pairs into a dict.",
+    "signature": "def parse_key_values(s: str) -> dict:",
+    "visible_examples": [
+      "assert parse_key_values('a=1,b=two') == {'a':'1','b':'two'}",
+      "assert parse_key_values('') == {}"
+    ],
+    "hidden_tests": [
+      "assert parse_key_values('a=1,b=two') == {'a':'1','b':'two'}",
+      "assert parse_key_values('') == {}",
+      "assert parse_key_values('x==y') == {'x':'=y'}",
+      "assert parse_key_values(' a = 1 ') == {'a':'1'}"
+    ],
+    "reference": "def parse_key_values(s: str) -> dict:\n    out={}\n    for part in s.split(','):\n        if '=' in part:\n            k,v=part.split('=',1); out[k.strip()]=v.strip()\n    return out\n"
+  },
+  {
+    "id": "cf015_median",
+    "kind": "function",
+    "name": "median",
+    "prompt": "Return the median of a nonempty list of numbers.",
+    "signature": "def median(xs: list) -> float:",
+    "visible_examples": [
+      "assert median([1,3,2]) == 2",
+      "assert median([1,2,3,4]) == 2.5"
+    ],
+    "hidden_tests": [
+      "assert median([1,3,2]) == 2",
+      "assert median([1,2,3,4]) == 2.5",
+      "assert median([5]) == 5",
+      "assert median([4,1]) == 2.5"
+    ],
+    "reference": "def median(xs: list) -> float:\n    ys=sorted(xs); n=len(ys); m=n//2\n    return ys[m] if n%2 else (ys[m-1]+ys[m])/2\n"
+  },
+  {
+    "id": "cf016_rotate_left",
+    "kind": "function",
+    "name": "rotate_left",
+    "prompt": "Rotate a list left by k positions.",
+    "signature": "def rotate_left(xs: list, k: int) -> list:",
+    "visible_examples": [
+      "assert rotate_left([1,2,3],1) == [2,3,1]",
+      "assert rotate_left([1,2],3) == [2,1]"
+    ],
+    "hidden_tests": [
+      "assert rotate_left([1,2,3],1) == [2,3,1]",
+      "assert rotate_left([1,2],3) == [2,1]",
+      "assert rotate_left([],2) == []",
+      "assert rotate_left([1],0) == [1]"
+    ],
+    "reference": "def rotate_left(xs: list, k: int) -> list:\n    if not xs: return []\n    k%=len(xs); return xs[k:]+xs[:k]\n"
+  },
+  {
+    "id": "cf017_count_vowels",
+    "kind": "function",
+    "name": "count_vowels",
+    "prompt": "Count English vowels aeiou, case-insensitive.",
+    "signature": "def count_vowels(s: str) -> int:",
+    "visible_examples": [
+      "assert count_vowels('hello') == 2",
+      "assert count_vowels('AEI') == 3"
+    ],
+    "hidden_tests": [
+      "assert count_vowels('hello') == 2",
+      "assert count_vowels('AEI') == 3",
+      "assert count_vowels('') == 0",
+      "assert count_vowels('xyz') == 0"
+    ],
+    "reference": "def count_vowels(s: str) -> int:\n    return sum(c.lower() in \"aeiou\" for c in s)\n"
+  },
+  {
+    "id": "cf018_title_words",
+    "kind": "function",
+    "name": "title_words",
+    "prompt": "Capitalize the first letter of each whitespace-separated word and lowercase the rest.",
+    "signature": "def title_words(s: str) -> str:",
+    "visible_examples": [
+      "assert title_words('hello world') == 'Hello World'",
+      "assert title_words('hI') == 'Hi'"
+    ],
+    "hidden_tests": [
+      "assert title_words('hello world') == 'Hello World'",
+      "assert title_words('hI') == 'Hi'",
+      "assert title_words('') == ''",
+      "assert title_words('two  spaces') == 'Two Spaces'"
+    ],
+    "reference": "def title_words(s: str) -> str:\n    return \" \".join(w.capitalize() for w in s.split())\n"
+  },
+  {
+    "id": "cf019_word_lengths",
+    "kind": "function",
+    "name": "word_lengths",
+    "prompt": "Return a dict mapping each word to its length.",
+    "signature": "def word_lengths(s: str) -> dict:",
+    "visible_examples": [
+      "assert word_lengths('a bb') == {'a':1,'bb':2}",
+      "assert word_lengths('') == {}"
+    ],
+    "hidden_tests": [
+      "assert word_lengths('a bb') == {'a':1,'bb':2}",
+      "assert word_lengths('') == {}",
+      "assert word_lengths('x x') == {'x':1}",
+      "assert word_lengths('one two') == {'one':3,'two':3}"
+    ],
+    "reference": "def word_lengths(s: str) -> dict:\n    return {w: len(w) for w in s.split()}\n"
+  },
+  {
+    "id": "cf020_sum_matrix",
+    "kind": "function",
+    "name": "sum_matrix",
+    "prompt": "Sum every number in a rectangular matrix.",
+    "signature": "def sum_matrix(m: list) -> float:",
+    "visible_examples": [
+      "assert sum_matrix([[1,2],[3,4]]) == 10",
+      "assert sum_matrix([]) == 0"
+    ],
+    "hidden_tests": [
+      "assert sum_matrix([[1,2],[3,4]]) == 10",
+      "assert sum_matrix([]) == 0",
+      "assert sum_matrix([[5]]) == 5",
+      "assert sum_matrix([[-1,1]]) == 0"
+    ],
+    "reference": "def sum_matrix(m: list) -> float:\n    return sum(sum(row) for row in m)\n"
+  },
+  {
+    "id": "cf021_transpose",
+    "kind": "function",
+    "name": "transpose",
+    "prompt": "Transpose a rectangular matrix.",
+    "signature": "def transpose(m: list) -> list:",
+    "visible_examples": [
+      "assert transpose([[1,2],[3,4]]) == [[1,3],[2,4]]",
+      "assert transpose([]) == []"
+    ],
+    "hidden_tests": [
+      "assert transpose([[1,2],[3,4]]) == [[1,3],[2,4]]",
+      "assert transpose([]) == []",
+      "assert transpose([[1,2,3]]) == [[1],[2],[3]]",
+      "assert transpose([[1],[2]]) == [[1,2]]"
+    ],
+    "reference": "def transpose(m: list) -> list:\n    return [list(r) for r in zip(*m)] if m else []\n"
+  },
+  {
+    "id": "cf022_anagram",
+    "kind": "function",
+    "name": "is_anagram",
+    "prompt": "Return whether two strings contain the same characters, case-sensitive.",
+    "signature": "def is_anagram(a: str, b: str) -> bool:",
+    "visible_examples": [
+      "assert is_anagram('listen','silent')",
+      "assert not is_anagram('a','ab')"
+    ],
+    "hidden_tests": [
+      "assert is_anagram('listen','silent')",
+      "assert not is_anagram('a','ab')",
+      "assert is_anagram('','')",
+      "assert not is_anagram('A','a')"
+    ],
+    "reference": "def is_anagram(a: str, b: str) -> bool:\n    return sorted(a) == sorted(b)\n"
+  },
+  {
+    "id": "cf023_collatz",
+    "kind": "function",
+    "name": "collatz_steps",
+    "prompt": "Count Collatz steps needed to reach 1 from positive n.",
+    "signature": "def collatz_steps(n: int) -> int:",
+    "visible_examples": [
+      "assert collatz_steps(1) == 0",
+      "assert collatz_steps(2) == 1"
+    ],
+    "hidden_tests": [
+      "assert collatz_steps(1) == 0",
+      "assert collatz_steps(2) == 1",
+      "assert collatz_steps(3) == 7",
+      "assert collatz_steps(6) == 8"
+    ],
+    "reference": "def collatz_steps(n: int) -> int:\n    c=0\n    while n!=1:\n        n=n//2 if n%2==0 else 3*n+1; c+=1\n    return c\n"
+  },
+  {
+    "id": "cf024_roman",
+    "kind": "function",
+    "name": "roman_to_int",
+    "prompt": "Convert a valid Roman numeral up to 3999 to an integer.",
+    "signature": "def roman_to_int(s: str) -> int:",
+    "visible_examples": [
+      "assert roman_to_int('III') == 3",
+      "assert roman_to_int('IX') == 9"
+    ],
+    "hidden_tests": [
+      "assert roman_to_int('III') == 3",
+      "assert roman_to_int('IX') == 9",
+      "assert roman_to_int('LVIII') == 58",
+      "assert roman_to_int('MCMXCIV') == 1994"
+    ],
+    "reference": "def roman_to_int(s: str) -> int:\n    vals={\"I\":1,\"V\":5,\"X\":10,\"L\":50,\"C\":100,\"D\":500,\"M\":1000}; total=0\n    for i,c in enumerate(s):\n        v=vals[c]; total += -v if i+1<len(s) and vals[s[i+1]]>v else v\n    return total\n"
+  },
+  {
+    "id": "cfp001_textstats",
+    "kind": "project",
+    "name": "textstats",
+    "prompt": "Create a tiny textstats package exposing word_count(text) and line_count(text).",
+    "files": [
+      "textstats/__init__.py",
+      "textstats/core.py"
+    ],
+    "visible_examples": [
+      "word_count('a b') == 2"
+    ],
+    "hidden_test": "from textstats import word_count, line_count\n\ndef test_counts():\n    assert word_count('a b') == 2\n    assert word_count('') == 0\n    assert line_count('a\\nb\\n') == 2\n",
+    "reference_files": {
+      "textstats/__init__.py": "from .core import word_count, line_count\n",
+      "textstats/core.py": "def word_count(text):\n    return len(text.split())\n\ndef line_count(text):\n    return len(text.splitlines())\n"
+    }
+  },
+  {
+    "id": "cfp002_inventory",
+    "kind": "project",
+    "name": "inventory",
+    "prompt": "Create an inventory package exposing an Inventory class with add, remove, and count methods.",
+    "files": [
+      "inventory/__init__.py",
+      "inventory/store.py"
+    ],
+    "visible_examples": [
+      "inv.count('x') == 0"
+    ],
+    "hidden_test": "from inventory import Inventory\n\ndef test_inventory():\n    inv=Inventory(); inv.add('a'); inv.add('a'); inv.add('b')\n    assert inv.count('a') == 2\n    inv.remove('a'); assert inv.count('a') == 1\n    inv.remove('missing'); assert inv.count('missing') == 0\n",
+    "reference_files": {
+      "inventory/__init__.py": "from .store import Inventory\n",
+      "inventory/store.py": "class Inventory:\n    def __init__(self): self.counts={}\n    def add(self,item): self.counts[item]=self.count(item)+1\n    def remove(self,item):\n        if self.count(item): self.counts[item]-=1\n    def count(self,item): return self.counts.get(item,0)\n"
+    }
+  },
+  {
+    "id": "cfp003_csvcalc",
+    "kind": "project",
+    "name": "csvcalc",
+    "prompt": "Create a csvcalc package exposing parse_rows(csv_text) and column_sums(rows).",
+    "files": [
+      "csvcalc/__init__.py",
+      "csvcalc/calc.py"
+    ],
+    "visible_examples": [
+      "parse_rows('1,2') == [[1.0,2.0]]"
+    ],
+    "hidden_test": "from csvcalc import parse_rows, column_sums\n\ndef test_calc():\n    rows=parse_rows('1,2\\n3,4\\n')\n    assert rows == [[1.0,2.0],[3.0,4.0]]\n    assert column_sums(rows) == [4.0,6.0]\n",
+    "reference_files": {
+      "csvcalc/__init__.py": "from .calc import parse_rows, column_sums\n",
+      "csvcalc/calc.py": "def parse_rows(text):\n    return [[float(x) for x in line.split(',')] for line in text.strip().splitlines() if line.strip()]\n\ndef column_sums(rows):\n    return [sum(col) for col in zip(*rows)] if rows else []\n"
+    }
+  },
+  {
+    "id": "cfp004_greetcli",
+    "kind": "project",
+    "name": "greetcli",
+    "prompt": "Create a greetcli package exposing format_greeting(name, punctuation='!') and a main returning that greeting.",
+    "files": [
+      "greetcli/__init__.py",
+      "greetcli/cli.py"
+    ],
+    "visible_examples": [
+      "format_greeting('Ada') == 'Hello, Ada!'"
+    ],
+    "hidden_test": "from greetcli import format_greeting, main\n\ndef test_greeting():\n    assert format_greeting('Ada') == 'Hello, Ada!'\n    assert format_greeting('Ada','.') == 'Hello, Ada.'\n    assert main('Grace') == 'Hello, Grace!'\n",
+    "reference_files": {
+      "greetcli/__init__.py": "from .cli import format_greeting, main\n",
+      "greetcli/cli.py": "def format_greeting(name, punctuation='!'):\n    return f'Hello, {name}{punctuation}'\n\ndef main(name='world'):\n    return format_greeting(name)\n"
+    }
+  }
+]
