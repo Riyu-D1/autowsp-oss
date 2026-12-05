@@ -1,0 +1,13 @@
+# ThinkEdit: overly-short reasoning fixed by editing ~4% of attention
+# heads (o_proj), i.e. ~0.2% of params. Prior only — the runtime search
+# still finds the actual layers/columns.
+model_family: "*"
+failure_types: [short_reasoning, timeout]
+tensor: self_attn.o_proj
+strategy: output_proj
+direction_source: diff_of_means
+layer_center: 0.5
+layer_width: 0.4
+k: 16
+alpha: 1.0
+source: https://arxiv.org/abs/2503.22048

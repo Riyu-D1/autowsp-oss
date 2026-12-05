@@ -1,0 +1,13 @@
+model_family: qwen2.5-0.5b
+failure_types:
+- loop
+name: learned_qwen2.5-0.5b_loop.yaml
+direction_source: pca
+tensor: mlp.down_proj
+layer_center: 0.4236547993389047
+layer_width: 0.27606293957332967
+k: 53
+alpha: 1.3917730007820799
+strategy: rank1
+null_protect: true
+note: learned by autowsp search on math500

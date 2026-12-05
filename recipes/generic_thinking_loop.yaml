@@ -1,0 +1,12 @@
+# Generic attractor-loop prior: the WSP edit generalised to any family.
+# Mid-to-late down_proj columns, output-space projection.
+model_family: "*"
+failure_types: [loop, thinking_loop]
+tensor: mlp.down_proj
+strategy: output_proj
+direction_source: diff_of_means
+layer_center: 0.675
+layer_width: 0.3
+k: 64
+alpha: 1.0
+source: seed generalisation of the MIT WSP edit
