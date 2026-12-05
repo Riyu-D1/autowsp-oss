@@ -1,0 +1,27 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local virtual environments (including the symlinked worktree venv)
+/.venv
+/.venv/
+
+# AutoWSP run outputs — small evidence belongs under docs/results/
+/runs/
+/bench_compress/
+*.safetensors
+*.qpack
+
+# Kaggle/local artifacts
+/kaggle/dataset/
+.DS_Store
+
+# Top-level prompt scratch notes (history lives in docs/history/)
+/PROMPT*.md
+/RESEARCH.md
