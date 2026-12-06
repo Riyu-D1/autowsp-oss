@@ -1,0 +1,15 @@
+name: static-site-tiny
+description: Six tiny static-website tasks graded with plain-Python HTML parsing.
+file_marker: "# file:"
+prompt_template: |
+  You are building a very small static website. Complete this task:
+
+  {prompt}
+
+  Required output files:
+  {expected_files}
+
+  Existing starter files:
+  {starter_files}
+
+  Return only the complete output files. Introduce every file with a line of the form `{file_marker} path/to/file`. Do not use Markdown fences, explanations, or tests.

@@ -28,3 +28,5 @@ python -m autowsp.codeforge report runs/codeforge/<stamp>
 ```
 
 Outputs are `results.json` and `report.md`, including before/after pass@1, Wilson intervals, paired exact McNemar comparison, per-spec rows, edit-manifest summary, agent/cache counts, and caveats.
+
+For user-defined project task packs and the MCP coding-agent interface, see [mcp.md](mcp.md).

@@ -38,7 +38,13 @@ def pass1_table(rows: list[dict]) -> dict:
     n = len(rows)
     s = sum(bool(r["passed"]) for r in rows)
     lo, hi = wilson_ci(s, n)
-    return {"n": n, "passed": s, "pass@1": s / max(1, n), "ci95": [lo, hi]}
+    out = {"n": n, "passed": s, "pass@1": s / max(1, n), "ci95": [lo, hi]}
+    if rows and any(r.get("score") is not None for r in rows):
+        out["mean_score"] = sum(
+            float(r["score"]) if r.get("score") is not None else float(bool(r["passed"]))
+            for r in rows
+        ) / n
+    return out
 
 
 def compare_before_after(before: list[bool], after: list[bool]) -> dict:

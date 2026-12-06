@@ -11,6 +11,13 @@ from .distill import distill, evaluate_specs
 from .score import compare_before_after, pass1_table
 from .specs import load_specs, split_specs, training_specs
 from .student import HFStudent
+from .taskpack import (
+    edit_taskpack,
+    evaluate_taskpack,
+    report_taskpack,
+    taskpack_run_status,
+    validate_taskpack,
+)
 
 
 def _write_json(path, obj):
@@ -129,6 +136,37 @@ def cmd_report(args):
     return 0
 
 
+def cmd_taskpack_validate(args):
+    print(json.dumps(validate_taskpack(args.path), indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_taskpack_evaluate(args):
+    out = evaluate_taskpack(
+        args.path, args.model, split=args.split, samples=args.samples)
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_taskpack_edit(args):
+    out = edit_taskpack(
+        args.path, args.model, rounds=args.rounds, samples=args.samples,
+        max_steps=args.max_steps)
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_taskpack_status(args):
+    print(json.dumps(taskpack_run_status(args.run_id), indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_taskpack_report(args):
+    out = report_taskpack(args.run_id)
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0
+
+
 def build_parser():
     ap = argparse.ArgumentParser(prog="autowsp.codeforge")
     sub = ap.add_subparsers(required=True)
@@ -159,6 +197,23 @@ def build_parser():
     p.add_argument("--out", default=None)
     p = sub.add_parser("report"); p.set_defaults(fn=cmd_report)
     p.add_argument("run_dir")
+    p = sub.add_parser("taskpack-validate"); p.set_defaults(fn=cmd_taskpack_validate)
+    p.add_argument("path")
+    p = sub.add_parser("taskpack-evaluate"); p.set_defaults(fn=cmd_taskpack_evaluate)
+    p.add_argument("path")
+    p.add_argument("--model", default="Qwen/Qwen2.5-Coder-0.5B-Instruct")
+    p.add_argument("--split", default="val")
+    p.add_argument("--samples", type=int, default=1)
+    p = sub.add_parser("taskpack-edit"); p.set_defaults(fn=cmd_taskpack_edit)
+    p.add_argument("path")
+    p.add_argument("--model", default="Qwen/Qwen2.5-Coder-0.5B-Instruct")
+    p.add_argument("--rounds", type=int, default=2)
+    p.add_argument("--samples", type=int, default=2)
+    p.add_argument("--max-steps", type=int, default=24)
+    p = sub.add_parser("taskpack-status"); p.set_defaults(fn=cmd_taskpack_status)
+    p.add_argument("run_id")
+    p = sub.add_parser("taskpack-report"); p.set_defaults(fn=cmd_taskpack_report)
+    p.add_argument("run_id")
     return ap
 
 

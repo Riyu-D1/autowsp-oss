@@ -1,0 +1,5 @@
+name: nav-links
+grade: python grade.py
+expected_files:
+  - index.html
+submission_mode: files

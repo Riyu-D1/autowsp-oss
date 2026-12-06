@@ -1,0 +1,6 @@
+name: stylesheet-link
+grade: python grade.py
+expected_files:
+  - index.html
+  - styles.css
+submission_mode: files

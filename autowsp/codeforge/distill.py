@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import copy
-import json
 import torch
 import torch.nn.functional as F
 from pathlib import Path
@@ -28,6 +27,7 @@ def evaluate_specs(student, specs, *, n: int = 1, temperature: float = 0.0,
         rows.append({
             "spec_id": spec.id, "passed": bool(first and first.passed),
             "passes": sum(x.passed for x in checks), "n": len(checks),
+            "score": first.score if first else None,
             "solution": samples[0] if samples else "",
             "stderr": first.stderr[-500:] if first else "",
         })
@@ -39,6 +39,23 @@ def target_solution(spec, samples, agent):
         if run_hidden_tests(spec, s).passed:
             return s, "student"
     return agent.solve(spec), "reference"
+
+
+def solution_to_text(spec, solution) -> str:
+    if not isinstance(solution, dict):
+        return str(solution)
+    mode = spec.submission_mode or ("files" if spec.kind == "project" else "raw")
+    if mode == "raw":
+        if spec.files and spec.files[0] in solution:
+            return str(solution[spec.files[0]])
+        if len(solution) == 1:
+            return str(next(iter(solution.values())))
+        raise ValueError("raw reference must contain its single expected file")
+    ordered = list(spec.files) + sorted(k for k in solution if k not in spec.files)
+    return "\n\n".join(
+        f"{spec.file_marker} {path}\n{str(solution[path]).rstrip()}"
+        for path in ordered if path in solution
+    ) + "\n"
 
 
 class LowRankEditor:
@@ -60,11 +77,17 @@ class LowRankEditor:
                 except Exception:
                     pass
         chosen = sorted(layer_ids)[-int(layers):]
+        if not chosen:
+            raise ValueError("no supported self_attn.o_proj or mlp.down_proj layers found")
         self.factors = {}
         for _l, name, mod in chosen:
-            A = torch.zeros(rank, mod.in_features, requires_grad=True)
+            A = torch.zeros(
+                rank, mod.in_features, requires_grad=True,
+                device=mod.weight.device, dtype=mod.weight.dtype)
             torch.nn.init.normal_(A, std=0.02)
-            B = torch.zeros(mod.out_features, rank, requires_grad=True)
+            B = torch.zeros(
+                mod.out_features, rank, requires_grad=True,
+                device=mod.weight.device, dtype=mod.weight.dtype)
             self.factors[name] = (A, B)
             self.params += [A, B]
             self.names.append(name)
@@ -94,12 +117,53 @@ class LowRankEditor:
         for h in self.hooks: h.remove()
 
 
-def _loss_for_pair(student, spec, solution, max_len: int = 384):
+def save_editor_state(editor: LowRankEditor, path) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "rank": editor.rank,
+        "manifest": editor.manifest(),
+        "factors": {
+            name: (A.detach().cpu(), B.detach().cpu())
+            for name, (A, B) in editor.state().items()
+        },
+    }
+    torch.save(payload, path)
+
+
+def load_editor_state(student, path) -> LowRankEditor:
+    payload = torch.load(Path(path), map_location="cpu", weights_only=True)
+    editor = LowRankEditor(student.model, rank=int(payload["rank"]))
+    editor.load_state(payload["factors"])
+    return editor
+
+
+def _truncate_middle(ids: torch.Tensor, budget: int) -> torch.Tensor:
+    if len(ids) <= budget:
+        return ids
+    head = budget // 2
+    tail = budget - head
+    return torch.cat([ids[:head], ids[-tail:]]) if tail else ids[:head]
+
+
+def _loss_for_pair(student, spec, solution, max_len: int = 1024):
     tok = student.tokenizer
     prompt = render_prompt(spec) + "\n"
     pids = tok(prompt, return_tensors="pt")["input_ids"][0]
     sids = tok(solution + tok.eos_token, return_tensors="pt")["input_ids"][0]
-    ids = torch.cat([pids, sids])[:max_len].unsqueeze(0).to(student.device)
+    model_cap = int(getattr(getattr(student.model, "config", None),
+                            "max_position_embeddings", max_len) or max_len)
+    cap = max(2, min(int(max_len), model_cap))
+    if len(pids) + len(sids) > cap:
+        solution_budget = min(len(sids), cap // 2)
+        prompt_budget = cap - solution_budget
+        if len(pids) < prompt_budget:
+            solution_budget = min(
+                len(sids), solution_budget + prompt_budget - len(pids))
+            prompt_budget = cap - solution_budget
+        pids = _truncate_middle(pids, prompt_budget)
+        sids = sids[:solution_budget]
+    ids = torch.cat([pids, sids])[:cap].unsqueeze(0).to(student.device)
     labels = ids.clone()
     labels[0, :min(len(pids), ids.shape[1])] = -100
     out = student.model(input_ids=ids)
@@ -112,7 +176,8 @@ def _loss_for_pair(student, spec, solution, max_len: int = 384):
 
 
 def general_ppl(student, text: str) -> float:
-    ids = student.tokenizer(text, return_tensors="pt").to(student.device)
+    encoded = student.tokenizer(text, return_tensors="pt")
+    ids = {k: v.to(student.device) for k, v in encoded.items()}
     with torch.no_grad():
         out = student.model(**ids, labels=ids["input_ids"])
     return float(torch.exp(out.loss))
@@ -138,7 +203,7 @@ def distill(student, agent, train_specs, val_specs, *, rounds: int = 2,
                 seed=1000 + rd * 100 + i)
             for spec, samples in zip(chunk, chunk_samples):
                 sol, source = target_solution(spec, samples, agent)
-                pairs.append((spec, sol if isinstance(sol, str) else json.dumps(sol)))
+                pairs.append((spec, solution_to_text(spec, sol)))
                 train_rows.append({"spec_id": spec.id, "source": source})
         losses = []
         student.model.train()
