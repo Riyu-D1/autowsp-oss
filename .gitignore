@@ -25,3 +25,7 @@ dist/
 # Top-level prompt scratch notes (history lives in docs/history/)
 /PROMPT*.md
 /RESEARCH.md
+
+# Frontend artifacts
+node_modules/
+ui/dist/
