@@ -27,10 +27,15 @@
 
 Python 3.10+ is supported; Python 3.11 is used for the project's validation runs. The first real model run downloads the selected Hugging Face model and benchmark data. The test suite uses tiny local fixtures and does not download models.
 
-```bash
-pip install git+https://github.com/Riyu-D1/autowsp-oss   # package only
+Install the CLI, MCP server, and local REST API:
 
-# or, for development:
+```bash
+pip install "autowsp[api] @ git+https://github.com/Riyu-D1/autowsp-oss"
+```
+
+For a package-only install without the REST API dependencies, use `pip install git+https://github.com/Riyu-D1/autowsp-oss` instead. For development:
+
+```bash
 git clone https://github.com/Riyu-D1/autowsp-oss.git
 cd autowsp-oss
 python3.11 -m venv .venv
@@ -38,12 +43,43 @@ python3.11 -m venv .venv
 pip install -e ".[dev,api]"
 ```
 
-Useful first commands:
+### CPU-only smoke path
+
+These commands use a deterministic, randomly-initialised two-layer checkpoint (about 115k parameters) written locally by `python -m autowsp.tiny_model`. They exercise the CLI, quantization artifact format, benchmark plumbing, and result renderer without downloading model weights. The checkpoint's generations and scores are meaningless by construction; the smoke bench also omits most required competitors, so its certification gates are expected to fail. This is a plumbing check, not model-quality evidence. Benchmark evaluation downloads the small MATH-500 dataset on first use.
 
 ```bash
+python -m autowsp.tiny_model runs/tiny-qwen
 autowsp --help
 autowsp methods
 
+# Compress the tiny fixture into a local output directory.
+autowsp quantize runs/tiny-qwen --method hqq --bits 4 \
+  --out runs/tiny-hqq4 --device cpu
+
+# Evaluate the fake-quantized artifact at a tiny CPU budget.
+autowsp eval runs/tiny-hqq4 --benchmark math500 --split test \
+  --n 1 --max-new-tokens 8 --device cpu \
+  --out runs/tiny-hqq4-eval.json
+
+# Run a deliberately reduced compression-lane plumbing check.
+autowsp bench --lane compress --model runs/tiny-qwen \
+  --eval math500 --methods unedited,quant_hqq_4bit \
+  --train 2 --val 1 --test 2 --trials 1 \
+  --max-new-tokens 8 --rollout-tokens 8 --decode-seeds 1 \
+  --refusal-n 2 --device cpu --out runs/bench-smoke
+
+# Print the certified flags and result tables from the smoke bench.
+autowsp show-results runs/bench-smoke
+
+# Optional: run the local REST API against the smoke results.
+AUTOWSP_RESULTS_DIR=runs/bench-smoke autowsp serve
+```
+
+### Real-model commands
+
+`Qwen/Qwen2.5-0.5B` is the smallest real model used in this repository's validation runs; downloading it is much larger than the smoke path above. The full compression lane is heavy and a GPU is recommended.
+
+```bash
 # Compress a model into a local output directory.
 autowsp quantize Qwen/Qwen2.5-0.5B --method hqq --bits 4 \
   --out runs/qwen25-0p5-hqq4

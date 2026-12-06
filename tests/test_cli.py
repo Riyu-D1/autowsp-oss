@@ -121,3 +121,59 @@ def test_show_results_missing_dir_errors(tmp_path, capsys):
     err = capsys.readouterr().err
     assert rc == 2
     assert "does not exist" in err
+
+
+def test_bench_command_passes_refusal_n(monkeypatch, tmp_path):
+    seen = {}
+
+    class FakeBenchmark:
+        @staticmethod
+        def load(n, seed=0):
+            return [{"prompt": "1?", "answer": "1", "sample_id": i}
+                    for i in range(n)]
+
+    class FakeRunner:
+        def __init__(self, harness, **kwargs):
+            seen.update(kwargs)
+
+        def run(self, on_method=None):
+            return {
+                "leaderboard": [],
+                "autowsp_best": None,
+                "autowsp_beats_all_baselines": False,
+            }
+
+    import autowsp.bench as bench_mod
+    import autowsp.benchmarks as benchmarks_mod
+    import autowsp.core.diagnostics as diagnostics_mod
+    import autowsp.core.harness as harness_mod
+    import autowsp.eval.splits as splits_mod
+
+    monkeypatch.setattr(benchmarks_mod, "get_benchmark", lambda name: FakeBenchmark)
+    monkeypatch.setattr(
+        splits_mod, "make_splits",
+        lambda pool, **kwargs: {"train": pool[:2], "val": pool[:1], "test": pool[:2]})
+    monkeypatch.setattr(harness_mod, "ModelHarness", lambda *a, **k: object())
+    monkeypatch.setattr(diagnostics_mod, "sequence_logits", lambda *a, **k: None)
+    monkeypatch.setattr(bench_mod, "BenchRunner", FakeRunner)
+    monkeypatch.setattr(bench_mod, "to_markdown", lambda report: "")
+    monkeypatch.setattr(
+        bench_mod, "write_bench",
+        lambda report, out: {"report": "report", "table": "table"})
+
+    rc = cli.main([
+        "bench", "--model", "tiny/model", "--lane", "compress",
+        "--methods", "unedited,quant_hqq_4bit", "--train", "2",
+        "--val", "1", "--test", "2", "--trials", "1",
+        "--max-new-tokens", "8", "--rollout-tokens", "8",
+        "--decode-seeds", "1", "--refusal-n", "2",
+        "--out", str(tmp_path / "bench"),
+    ])
+    assert rc == 0
+    assert seen["refusal_n"] == 2
+
+
+def test_bench_rejects_nonpositive_refusal_n(capsys):
+    rc = cli.main(["bench", "--refusal-n", "0"])
+    assert rc == 2
+    assert "--refusal-n must be a positive integer" in capsys.readouterr().err

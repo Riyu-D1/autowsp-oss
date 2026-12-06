@@ -1073,6 +1073,7 @@ class BenchRunner:
                 "ngram": self.ngram,
                 "decode_seeds": self.decode_seeds,
                 "budget_lanes": self.budget_lanes,
+                "refusal_n": self.refusal_n,
                 "trials": self.ctx.trials,
             },
             prompt_template_sha=hashlib.sha256(
