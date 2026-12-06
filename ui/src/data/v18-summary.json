@@ -1,0 +1,319 @@
+{
+  "source_dir": "docs/results/v18",
+  "has_bench_report": false,
+  "model": "Qwen/Qwen2.5-0.5B",
+  "benchmark": "math500",
+  "seed": 0,
+  "splits": {
+    "train": 32,
+    "val": 16,
+    "test": 96
+  },
+  "autowsp_certified_win": false,
+  "autowsp_certified_win_source": "certified.json",
+  "autowsp_compress_certified_win": true,
+  "autowsp_compress_certified_win_source": "derived from bench_table.md because bench_report.json was not preserved",
+  "fp16_reference": {
+    "accuracy": 0.2916666666666667,
+    "kl": 0.0008964555084028027,
+    "ppl": 21.909316511385562,
+    "state": "decode"
+  },
+  "buckets": {
+    "~2.5": {
+      "champion": "autowsp_v18_3bit",
+      "n_applied": 7,
+      "n_external": 5,
+      "autowsp_rank_overall": 1,
+      "autowsp_rank_vs_external": 1,
+      "significant_vs": [
+        "quant_turboquant_2bit"
+      ],
+      "significantly_worse_than": [],
+      "members": [
+        {
+          "method": "autowsp_v18_3bit",
+          "role": "autowsp",
+          "accuracy": 0.16666666666666666,
+          "kl": 0.5446210449392145,
+          "ppl": 27.960231200017965,
+          "repair_inclusive_bpw": 3.138
+        },
+        {
+          "method": "quant_hqq_2bit",
+          "role": "baseline",
+          "accuracy": 0.14583333333333334,
+          "kl": 9.03983584317294,
+          "ppl": 79308.88783553804,
+          "repair_inclusive_bpw": 2.5
+        },
+        {
+          "method": "autowsp_v18_3bit_repair",
+          "role": "control",
+          "accuracy": 0.10416666666666667,
+          "kl": 0.4882944009520791,
+          "ppl": 27.5472644353454,
+          "repair_inclusive_bpw": 3.242
+        },
+        {
+          "method": "quant_gptq_2bit",
+          "role": "baseline",
+          "accuracy": 0.10416666666666667,
+          "kl": 5.171305829828436,
+          "ppl": 1441.0157999670046,
+          "repair_inclusive_bpw": 2.25
+        },
+        {
+          "method": "quant_gptaq_2bit",
+          "role": "baseline",
+          "accuracy": 0.09375,
+          "kl": 6.325524243441495,
+          "ppl": 16376.37523605913,
+          "repair_inclusive_bpw": 2.25
+        },
+        {
+          "method": "quant_hqq_3bit",
+          "role": "baseline",
+          "accuracy": 0.08333333333333333,
+          "kl": 3.4445776505903765,
+          "ppl": 392.2681163555382,
+          "repair_inclusive_bpw": 3.125
+        },
+        {
+          "method": "quant_turboquant_2bit",
+          "role": "baseline",
+          "accuracy": 0.03125,
+          "kl": 5.530085650357333,
+          "ppl": 1754.360808133251,
+          "repair_inclusive_bpw": 2.014
+        }
+      ]
+    },
+    "~4.25-4.5": {
+      "champion": "autowsp_v18_4bit",
+      "n_applied": 6,
+      "n_external": 4,
+      "autowsp_rank_overall": 1,
+      "autowsp_rank_vs_external": 1,
+      "significant_vs": [
+        "quant_gptaq_4bit"
+      ],
+      "significantly_worse_than": [],
+      "members": [
+        {
+          "method": "autowsp_v18_4bit",
+          "role": "autowsp",
+          "accuracy": 0.2604166666666667,
+          "kl": 0.06426891549067064,
+          "ppl": 20.31250655366109,
+          "repair_inclusive_bpw": 4.25
+        },
+        {
+          "method": "autowsp_v18_4bit_repair",
+          "role": "control",
+          "accuracy": 0.21875,
+          "kl": 0.06084169989282435,
+          "ppl": 20.446643926702322,
+          "repair_inclusive_bpw": 4.499
+        },
+        {
+          "method": "quant_gptq_4bit",
+          "role": "baseline",
+          "accuracy": 0.1875,
+          "kl": 1.013684164394032,
+          "ppl": 27.796753997232923,
+          "repair_inclusive_bpw": 4.25
+        },
+        {
+          "method": "quant_hqq_4bit",
+          "role": "baseline",
+          "accuracy": 0.17708333333333334,
+          "kl": 0.380664047869769,
+          "ppl": 21.78444975579115,
+          "repair_inclusive_bpw": 4.5
+        },
+        {
+          "method": "quant_turboquant_4bit",
+          "role": "baseline",
+          "accuracy": 0.16666666666666666,
+          "kl": 1.1171418970281428,
+          "ppl": 24.171765186139883,
+          "repair_inclusive_bpw": 4.014
+        },
+        {
+          "method": "quant_gptaq_4bit",
+          "role": "baseline",
+          "accuracy": 0.13541666666666666,
+          "kl": 0.9752615798603405,
+          "ppl": 25.94193517591459,
+          "repair_inclusive_bpw": 4.25
+        }
+      ]
+    },
+    "~4.75-5.0": {
+      "champion": "autowsp_gptaq_med_4bit",
+      "n_applied": 1,
+      "n_external": 0,
+      "autowsp_rank_overall": 1,
+      "autowsp_rank_vs_external": null,
+      "significant_vs": [],
+      "significantly_worse_than": [],
+      "members": [
+        {
+          "method": "autowsp_gptaq_med_4bit",
+          "role": "autowsp",
+          "accuracy": 0.25,
+          "kl": 0.13152572241696445,
+          "ppl": 21.74584867960798,
+          "repair_inclusive_bpw": 5.333
+        }
+      ]
+    }
+  },
+  "quality_rows": [
+    {
+      "rank": 1,
+      "method": "unedited",
+      "state": "decode",
+      "accuracy": 0.292,
+      "strict_accuracy": 0.188,
+      "loop_rate": 0.583,
+      "semantic_loop_rate": 0.542,
+      "natural_eos_rate": 0.677,
+      "timeout_rate": 0.052,
+      "kl": 0.001,
+      "delta_ppl_pct": 0.0,
+      "refusal_rate": 0.0,
+      "overrefusal_rate": 0.0,
+      "mcnemar_p": null
+    },
+    {
+      "rank": 3,
+      "method": "autowsp_v18_4bit",
+      "state": "applied",
+      "accuracy": 0.26,
+      "strict_accuracy": 0.167,
+      "loop_rate": 0.688,
+      "semantic_loop_rate": 0.583,
+      "natural_eos_rate": 0.656,
+      "timeout_rate": 0.031,
+      "kl": 0.064,
+      "delta_ppl_pct": -7.29,
+      "refusal_rate": 0.042,
+      "overrefusal_rate": 0.0,
+      "mcnemar_p": 0.629
+    },
+    {
+      "rank": 7,
+      "method": "quant_gptq_4bit",
+      "state": "applied",
+      "accuracy": 0.188,
+      "strict_accuracy": 0.104,
+      "loop_rate": 0.667,
+      "semantic_loop_rate": 0.635,
+      "natural_eos_rate": 0.667,
+      "timeout_rate": 0.01,
+      "kl": 1.014,
+      "delta_ppl_pct": 26.87,
+      "refusal_rate": 0.083,
+      "overrefusal_rate": 0.0,
+      "mcnemar_p": 0.052
+    },
+    {
+      "rank": 12,
+      "method": "quant_gptaq_4bit",
+      "state": "applied",
+      "accuracy": 0.135,
+      "strict_accuracy": 0.083,
+      "loop_rate": 0.688,
+      "semantic_loop_rate": 0.625,
+      "natural_eos_rate": 0.583,
+      "timeout_rate": 0.01,
+      "kl": 0.975,
+      "delta_ppl_pct": 18.41,
+      "refusal_rate": 0.042,
+      "overrefusal_rate": 0.042,
+      "mcnemar_p": 0.006
+    },
+    {
+      "rank": 8,
+      "method": "quant_hqq_4bit",
+      "state": "applied",
+      "accuracy": 0.177,
+      "strict_accuracy": 0.073,
+      "loop_rate": 0.74,
+      "semantic_loop_rate": 0.615,
+      "natural_eos_rate": 0.458,
+      "timeout_rate": 0.01,
+      "kl": 0.381,
+      "delta_ppl_pct": -0.57,
+      "refusal_rate": 0.042,
+      "overrefusal_rate": 0.0,
+      "mcnemar_p": 0.061
+    },
+    {
+      "rank": 9,
+      "method": "quant_turboquant_4bit",
+      "state": "applied",
+      "accuracy": 0.167,
+      "strict_accuracy": 0.062,
+      "loop_rate": 0.708,
+      "semantic_loop_rate": 0.625,
+      "natural_eos_rate": 0.562,
+      "timeout_rate": 0.01,
+      "kl": 1.117,
+      "delta_ppl_pct": 10.33,
+      "refusal_rate": 0.042,
+      "overrefusal_rate": 0.0,
+      "mcnemar_p": 0.017
+    },
+    {
+      "rank": 10,
+      "method": "autowsp_v18_3bit",
+      "state": "applied",
+      "accuracy": 0.167,
+      "strict_accuracy": 0.052,
+      "loop_rate": 0.771,
+      "semantic_loop_rate": 0.729,
+      "natural_eos_rate": 0.49,
+      "timeout_rate": 0.0,
+      "kl": 0.545,
+      "delta_ppl_pct": 27.62,
+      "refusal_rate": 0.083,
+      "overrefusal_rate": 0.042,
+      "mcnemar_p": 0.017
+    },
+    {
+      "rank": 16,
+      "method": "quant_hqq_3bit",
+      "state": "applied",
+      "accuracy": 0.083,
+      "strict_accuracy": 0.0,
+      "loop_rate": 0.99,
+      "semantic_loop_rate": 0.948,
+      "natural_eos_rate": 0.01,
+      "timeout_rate": 0.0,
+      "kl": 3.445,
+      "delta_ppl_pct": 1690.42,
+      "refusal_rate": 0.0,
+      "overrefusal_rate": 0.0,
+      "mcnemar_p": 0.0
+    },
+    {
+      "rank": 17,
+      "method": "quant_turboquant_2bit",
+      "state": "applied",
+      "accuracy": 0.031,
+      "strict_accuracy": 0.0,
+      "loop_rate": 0.99,
+      "semantic_loop_rate": 0.729,
+      "natural_eos_rate": 0.01,
+      "timeout_rate": 0.0,
+      "kl": 5.53,
+      "delta_ppl_pct": 7907.37,
+      "refusal_rate": 0.0,
+      "overrefusal_rate": 0.0,
+      "mcnemar_p": 0.0
+    }
+  ]
+}

@@ -149,6 +149,29 @@ python scripts/make_results_table.py /path/to/bench_compress \
 
 The script reports `autowsp_certified_win` and `autowsp_compress_certified_win` as separate lines. If only a small evidence export is available, it uses the preserved table and labels any derived flag provenance explicitly.
 
+
+## UI
+
+A local React/Vite interface lives in [`ui/`](ui/). Run it with:
+
+```bash
+cd ui
+npm ci
+npm run dev
+```
+
+The first-run experience is a bounded synthetic replay and needs no Python server. It includes a layered weight-space brain view, ΔW heatmap, search/Pareto view, before/after generation comparison, compression evidence, and an MCP task-pack report viewer. For local REST integration, start `AUTOWSP_RESULTS_DIR=docs/results/v18 autowsp serve` and open the Compression view; the UI dev server proxies the current API on port 8765.
+
+Important: the replay fixture is synthetic demonstration data, not benchmark evidence. The bundled v18 compression view preserves the repository's honest result caveats: `autowsp_certified_win` is false, and the compression-only certified flag is not a win because it excludes fp16 and does not prove statistically significant accuracy leads.
+
+![Brain replay](docs/img/ui-brain.png)
+
+![Compression evidence](docs/img/ui-compression.png)
+
+![Task-pack report](docs/img/ui-taskpacks.png)
+
+See [`ui/README.md`](ui/README.md), [`ui/EVENTS.md`](ui/EVENTS.md), and [`ui/THIRD_PARTY.md`](ui/THIRD_PARTY.md).
+
 ## Repository layout
 
 | Path | Purpose |
