@@ -1,0 +1,1 @@
+Build `index.html` containing a contact form. The form must use `action="/contact"` and `method="post"`; contain text input `name="name"`, email input `name="email"`, textarea `name="message"`; and include a submit control.

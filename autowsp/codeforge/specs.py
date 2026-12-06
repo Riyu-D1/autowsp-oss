@@ -22,6 +22,12 @@ class TaskSpec:
     reference: str = ""
     reference_files: dict | None = None
     split: str = ""
+    grade_command: str = ""
+    starter_files: dict | None = None
+    grader_files: dict | None = None
+    submission_mode: str = ""
+    prompt_template: str = ""
+    file_marker: str = "# file:"
 
     @property
     def content_hash(self) -> str:
@@ -29,6 +35,13 @@ class TaskSpec:
             "id": self.id, "kind": self.kind, "prompt": self.prompt,
             "signature": self.signature, "files": self.files,
         }
+        if self.grade_command:
+            payload.update({
+                "grade_command": self.grade_command,
+                "starter_files": self.starter_files or {},
+                "submission_mode": self.submission_mode,
+                "file_marker": self.file_marker,
+            })
         return hashlib.sha256(
             json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
 

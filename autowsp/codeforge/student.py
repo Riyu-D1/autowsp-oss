@@ -7,6 +7,27 @@ import torch
 
 def render_prompt(spec) -> str:
     examples = "\n".join(spec.visible_examples[:2])
+    if spec.prompt_template:
+        expected = "\n".join(f"- {f}" for f in spec.files) or "(not fixed)"
+        if spec.starter_files:
+            starter = "\n\n".join(
+                f"{spec.file_marker} {path}\n{text.rstrip()}"
+                for path, text in sorted(spec.starter_files.items()))
+        else:
+            starter = "(none)"
+        out = spec.prompt_template
+        for key, value in {
+            "{task_id}": spec.id,
+            "{name}": spec.name,
+            "{prompt}": spec.prompt,
+            "{signature}": spec.signature,
+            "{examples}": examples,
+            "{expected_files}": expected,
+            "{starter_files}": starter,
+            "{file_marker}": spec.file_marker,
+        }.items():
+            out = out.replace(key, value)
+        return out
     if spec.kind == "project":
         layout = "\n".join(f"# file: {f}" for f in spec.files)
         return (

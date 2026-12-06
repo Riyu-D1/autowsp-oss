@@ -53,7 +53,7 @@ autowsp show-results runs/bench_compress
 autowsp serve
 ```
 
-See [docs/API.md](docs/API.md) for HTTP examples and [docs/results/v18/](docs/results/v18/) for the preserved v18 evidence files. The earlier v17 export remains in [docs/results/v17/](docs/results/v17/).
+See [docs/API.md](docs/API.md) for HTTP examples, [docs/mcp.md](docs/mcp.md) for MCP task packs and coding-agent integration, and [docs/results/v18/](docs/results/v18/) for the preserved v18 evidence files. The earlier v17 export remains in [docs/results/v17/](docs/results/v17/).
 
 ## Results: Kaggle v18 compression lane
 
@@ -154,6 +154,8 @@ The script reports `autowsp_certified_win` and `autowsp_compress_certified_win` 
 | Path | Purpose |
 |---|---|
 | `autowsp/cli.py` | `autowsp` command-line interface |
+| `autowsp/mcp_server.py` | MCP stdio server, including task-pack tools |
+| `autowsp/codeforge/` | coding-task evaluation, sandboxed grading, and low-rank distillation |
 | `autowsp/api/` | optional local HTTP API |
 | `autowsp/bench/` | benchmark lanes, adapters, certification gates |
 | `autowsp/core/` | model harness, quantization, repair, surgery, search primitives |

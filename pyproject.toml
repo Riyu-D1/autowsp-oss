@@ -47,6 +47,7 @@ include = ["autowsp*"]
 
 [tool.setuptools.package-data]
 "autowsp.third_party.hqq" = ["LICENSE", "README.md"]
+"autowsp.codeforge" = ["data/specs.json", "packs/builtin/pack.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,3 @@
+name: builtin-codeforge
+description: The original 28 codeforge Python tasks, loaded through the legacy compatibility reader.
+legacy_specs: ../../data/specs.json

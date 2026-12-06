@@ -1,0 +1,1 @@
+Build `index.html` for a one-page site. It must contain one `<nav>` element with exactly three links: link text `Home` pointing at `#home`, `About` pointing at `#about`, and `Contact` pointing at `#contact`.

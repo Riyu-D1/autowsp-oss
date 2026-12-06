@@ -23,7 +23,9 @@ class ReferenceAgent(FrontierAgent):
     name = "reference"
 
     def solve(self, spec):
-        return dict(spec.reference_files) if spec.kind == "project" else spec.reference
+        if spec.reference_files is not None:
+            return dict(spec.reference_files)
+        return spec.reference
 
 
 class MockAgent(ReferenceAgent):

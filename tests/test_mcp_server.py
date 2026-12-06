@@ -36,6 +36,23 @@ def server_rt(harness, monkeypatch, tmp_path):
     BENCHMARKS.pop("toy", None)
 
 
+def test_main_configures_runtime_lazily(monkeypatch):
+    ran = []
+    old_config = dict(srv._runtime_config)
+    monkeypatch.setattr(srv.mcp, "run", lambda: ran.append(True))
+
+    def forbidden_init(*args, **kwargs):
+        raise AssertionError("runtime model loaded during MCP startup")
+
+    monkeypatch.setattr(srv, "init_runtime", forbidden_init)
+    try:
+        srv.main([])
+        assert ran == [True]
+        assert srv._runtime_config["model_id"]
+    finally:
+        srv._runtime_config = old_config
+
+
 def test_tools_registered():
     names = {t.name for t in srv.mcp._tool_manager.list_tools()}
     assert {
@@ -45,6 +62,11 @@ def test_tools_registered():
         "autowsp_run_evaluation",
         "autowsp_doctor",
         "autowsp_final_report",
+        "taskpack_validate",
+        "taskpack_evaluate",
+        "taskpack_edit",
+        "taskpack_status",
+        "taskpack_report",
     } == names
 
 

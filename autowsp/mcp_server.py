@@ -9,14 +9,34 @@ gone — the search owns the edit.
 from __future__ import annotations
 
 import argparse
+import threading
+import traceback
 
 from mcp.server.fastmcp import FastMCP
 
+from .codeforge.student import HFStudent
+from .codeforge.taskpack import (
+    edit_taskpack as _edit_taskpack,
+    evaluate_taskpack as _evaluate_taskpack,
+    new_run_id,
+    report_taskpack as _report_taskpack,
+    taskpack_run_status,
+    validate_taskpack as _validate_taskpack,
+)
 from .core.harness import DEFAULT_MODEL_ID, ModelHarness
 from .runtime import WSPRuntime
 
 mcp = FastMCP("autowsp")
 _runtime: WSPRuntime | None = None
+_runtime_config: dict = {}
+_taskpack_jobs: dict[str, dict] = {}
+_taskpack_jobs_lock = threading.Lock()
+_taskpack_report_lock = threading.Lock()
+
+
+def _load_student(model: str):
+    device = _runtime_config.get("device")
+    return HFStudent(model, device=device) if device else HFStudent(model)
 
 
 def init_runtime(
@@ -42,7 +62,7 @@ def init_runtime(
 def _rt() -> WSPRuntime:
     global _runtime
     if _runtime is None:
-        init_runtime()
+        init_runtime(**_runtime_config)
     return _runtime
 
 
@@ -104,6 +124,77 @@ def autowsp_final_report(path: str = "report.json") -> dict:
     }
 
 
+def taskpack_validate(path: str) -> dict:
+    """Validate a task pack and execute every reference solution in the sandbox."""
+    return _validate_taskpack(path)
+
+
+def taskpack_evaluate(path: str, model: str, split: str = "val", samples: int = 1) -> dict:
+    """Measure a model on one task-pack split without editing it."""
+    return _evaluate_taskpack(
+        path, model, split=split, samples=samples, student_factory=_load_student)
+
+
+def taskpack_edit(path: str, model: str, rounds: int = 2, samples: int = 2,
+                  max_steps: int = 24) -> dict:
+    """Start train-split weight editing in the background and return its run id."""
+    run_id = new_run_id("edit")
+    with _taskpack_jobs_lock:
+        _taskpack_jobs[run_id] = {"run_id": run_id, "status": "running"}
+
+    def work():
+        try:
+            result = _edit_taskpack(
+                path, model, rounds=rounds, samples=samples,
+                max_steps=max_steps, student_factory=_load_student,
+                run_id=run_id)
+        except Exception as e:
+            with _taskpack_jobs_lock:
+                _taskpack_jobs[run_id].update({
+                    "status": "failed", "error": str(e),
+                    "traceback": traceback.format_exc()[-2000:],
+                })
+        else:
+            with _taskpack_jobs_lock:
+                _taskpack_jobs[run_id].update({"status": "completed", "result": result})
+
+    thread = threading.Thread(target=work, name=f"taskpack-{run_id}", daemon=True)
+    thread.start()
+    return {"run_id": run_id, "status": "running"}
+
+
+def taskpack_status(run_id: str) -> dict:
+    """Return the status of a background taskpack_edit run."""
+    with _taskpack_jobs_lock:
+        job = dict(_taskpack_jobs.get(run_id, {}))
+    if job:
+        out = {"run_id": run_id, "status": job.get("status", "unknown")}
+        if job.get("error"):
+            out["error"] = job["error"]
+        if job.get("result"):
+            result = dict(job["result"])
+            result.pop("status", None)
+            out.update(result)
+        return out
+    return taskpack_run_status(run_id)
+
+
+def taskpack_report(run_id: str) -> dict:
+    """Open the test split once and report paired before/after results."""
+    with _taskpack_jobs_lock:
+        job = dict(_taskpack_jobs.get(run_id, {}))
+    if job.get("status") == "running":
+        raise RuntimeError(f"edit run is still running: {run_id}")
+    if job.get("status") == "failed":
+        raise RuntimeError(f"edit run failed: {job.get('error', run_id)}")
+    with _taskpack_report_lock:
+        result = _report_taskpack(run_id, student_factory=_load_student)
+    with _taskpack_jobs_lock:
+        if run_id in _taskpack_jobs:
+            _taskpack_jobs[run_id]["status"] = "reported"
+    return result
+
+
 for _fn in (
     autowsp_diagnose,
     autowsp_run_search,
@@ -111,6 +202,11 @@ for _fn in (
     autowsp_run_evaluation,
     autowsp_doctor,
     autowsp_final_report,
+    taskpack_validate,
+    taskpack_evaluate,
+    taskpack_edit,
+    taskpack_status,
+    taskpack_report,
 ):
     mcp.add_tool(_fn)
 
@@ -122,12 +218,13 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--device", default=None)
     parser.add_argument("--max-new-tokens", type=int, default=256)
     args = parser.parse_args(argv)
-    init_runtime(
-        args.model,
-        benchmark=args.benchmark,
-        device=args.device,
-        max_new_tokens=args.max_new_tokens,
-    )
+    global _runtime_config
+    _runtime_config = {
+        "model_id": args.model,
+        "benchmark": args.benchmark,
+        "device": args.device,
+        "max_new_tokens": args.max_new_tokens,
+    }
     mcp.run()  # stdio
 
 
