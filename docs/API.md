@@ -5,7 +5,9 @@
 ## Start
 
 ```bash
-pip install -e ".[api]"
+pip install "autowsp[api] @ git+https://github.com/Riyu-D1/autowsp-oss"
+# or, from a checkout: pip install -e ".[api]"
+
 autowsp serve                 # http://127.0.0.1:8765
 # or configure with env vars / flags
 AUTOWSP_PORT=8766 autowsp serve

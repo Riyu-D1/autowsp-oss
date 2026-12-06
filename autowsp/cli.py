@@ -174,6 +174,11 @@ def _doctor(args) -> int:
 
 
 def _bench(args) -> int:
+    if args.refusal_n is not None and args.refusal_n < 1:
+        print("autowsp bench: error: --refusal-n must be a positive integer",
+              file=sys.stderr)
+        return 2
+
     from .bench import ALL_METHODS, BenchRunner, to_markdown, write_bench
     from .benchmarks import get_benchmark
     from .core import diagnostics as dg
@@ -261,6 +266,7 @@ def _bench(args) -> int:
         synthetic=synthetic,
         steer_tokens=args.steer_tokens,
         decode_seeds=decode_seeds,
+        refusal_n=args.refusal_n,
         method_time_budget=method_budget,
         deadline=deadline,
     )
@@ -385,7 +391,9 @@ def _serve(args) -> int:
         from .api.app import create_app
     except ImportError as e:
         raise RuntimeError(
-            "API dependencies are missing; install with `pip install -e .[api]`"
+            "API dependencies are missing; install with "
+            "`pip install \"autowsp[api] @ git+https://github.com/Riyu-D1/autowsp-oss\"` "
+            "(or `pip install -e \".[api]\"` from a checkout)"
         ) from e
 
     app = create_app(results_dir=args.results_dir, work_dir=args.work_dir)
@@ -476,6 +484,9 @@ def main(argv: list[str] | None = None) -> int:
     bn.add_argument("--rollout-tokens", type=int, default=None)
     bn.add_argument("--steer-tokens", type=int, default=32)
     bn.add_argument("--decode-seeds", type=int, default=None)
+    bn.add_argument("--refusal-n", type=int, default=None,
+                    help="cap harmful and benign safety probes per side "
+                         "(default: full suite; intended for smoke runs)")
     bn.add_argument("--methods", default="all",
                     help="'all' or comma list, e.g. unedited,prompt_baseline,autowsp_heuristic")
     bn.add_argument("--synthetic", action=argparse.BooleanOptionalAction,
