@@ -25,7 +25,16 @@
 
 ## Quickstart
 
-Python 3.10+ is supported; Python 3.11 is used for the project's validation runs. The first real model run downloads the selected Hugging Face model and benchmark data. The test suite uses tiny local fixtures and does not download models.
+### Prerequisites and downloads
+
+- **Python:** 3.10+ is supported (`requires-python = ">=3.10"` in `pyproject.toml`); Python 3.11 is used for the project's validation runs.
+- **Tools:** `git` (for cloning or installing from GitHub). A GPU is optional for the smoke path and recommended for real-model compression benchmarks.
+- **Network / downloads:**
+  - The test suite uses tiny local fixtures and does **not** download models or datasets.
+  - `python -m autowsp.tiny_model` is completely offline and writes a small random fixture (~115k parameters).
+  - First use of `autowsp eval` or `autowsp bench` with `--benchmark math500` / `--eval math500` downloads the small MATH-500 dataset from Hugging Face.
+  - Real-model commands below use `Qwen/Qwen2.5-0.5B` (the smallest real validation model), which downloads a full checkpoint from Hugging Face (much larger than the tiny fixture).
+- **Extras:** `autowsp serve` requires the `[api]` extra (`fastapi`, `uvicorn`, `httpx`).
 
 Install the CLI, MCP server, and local REST API:
 
@@ -47,55 +56,72 @@ pip install -e ".[dev,api]"
 
 These commands use a deterministic, randomly-initialised two-layer checkpoint (about 115k parameters) written locally by `python -m autowsp.tiny_model`. They exercise the CLI, quantization artifact format, benchmark plumbing, and result renderer without downloading model weights. The checkpoint's generations and scores are meaningless by construction; the smoke bench also omits most required competitors, so its certification gates are expected to fail. This is a plumbing check, not model-quality evidence. Benchmark evaluation downloads the small MATH-500 dataset on first use.
 
+Each `--out` directory (`runs/tiny-qwen`, `runs/tiny-hqq4`) must not exist or must be empty before you run the command.
+
 ```bash
+# 1. Write the tiny random fixture.
+#    Expected output: JSON metadata on stdout; config.json, model.safetensors,
+#    tokenizer files, and autowsp_tiny_model.json under runs/tiny-qwen/.
 python -m autowsp.tiny_model runs/tiny-qwen
+
+# 2. Verify CLI wiring and inspect registered methods.
+#    Expected output: subcommand help and the quantization/benchmark method list.
 autowsp --help
 autowsp methods
 
-# Compress the tiny fixture into a local output directory.
+# 3. Compress the tiny fixture into a local output directory.
+#    Expected output: fake-quantized HF checkpoint, model.qpack, and
+#    autowsp_quantization.json under runs/tiny-hqq4/.
 autowsp quantize runs/tiny-qwen --method hqq --bits 4 \
   --out runs/tiny-hqq4 --device cpu
 
-# Evaluate the fake-quantized artifact at a tiny CPU budget.
+# 4. Evaluate the fake-quantized artifact at a tiny CPU budget.
+#    Expected output: metrics written to runs/tiny-hqq4-eval.json.
 autowsp eval runs/tiny-hqq4 --benchmark math500 --split test \
   --n 1 --max-new-tokens 8 --device cpu \
   --out runs/tiny-hqq4-eval.json
 
-# Run a deliberately reduced compression-lane plumbing check.
+# 5. Run a deliberately reduced compression-lane plumbing check.
+#    Expected output: bench_report.json and bench_table.md under runs/bench-smoke/.
 autowsp bench --lane compress --model runs/tiny-qwen \
   --eval math500 --methods unedited,quant_hqq_4bit \
   --train 2 --val 1 --test 2 --trials 1 \
   --max-new-tokens 8 --rollout-tokens 8 --decode-seeds 1 \
   --refusal-n 2 --device cpu --out runs/bench-smoke
 
-# Print the certified flags and result tables from the smoke bench.
+# 6. Print the certified flags and result tables from the smoke bench.
+#    Expected output: formatted summary read from runs/bench-smoke/bench_report.json.
 autowsp show-results runs/bench-smoke
 
-# Optional: run the local REST API against the smoke results.
+# 7. Optional (requires [api] extra): serve the smoke results locally.
+#    Expected output: FastAPI server listening on http://127.0.0.1:8765.
 AUTOWSP_RESULTS_DIR=runs/bench-smoke autowsp serve
 ```
 
 ### Real-model commands
 
-`Qwen/Qwen2.5-0.5B` is the smallest real model used in this repository's validation runs; downloading it is much larger than the smoke path above. The full compression lane is heavy and a GPU is recommended.
+`Qwen/Qwen2.5-0.5B` is the smallest real model used in this repository's validation runs; downloading it requires network access and is much larger than the smoke path above. The full compression lane is heavy and a GPU is recommended.
 
 ```bash
-# Compress a model into a local output directory.
+# Compress a model into a local output directory
+# (writes HF checkpoint, model.qpack, and autowsp_quantization.json).
 autowsp quantize Qwen/Qwen2.5-0.5B --method hqq --bits 4 \
   --out runs/qwen25-0p5-hqq4
 
-# Evaluate a base model or local checkpoint.
+# Evaluate a base model or local checkpoint
+# (writes JSON metrics to runs/qwen25-0p5-hqq4-eval.json).
 autowsp eval runs/qwen25-0p5-hqq4 --benchmark math500 --split test \
   --n 16 --out runs/qwen25-0p5-hqq4-eval.json
 
-# Run the compression benchmark lane (heavy; GPU recommended).
+# Run the compression benchmark lane (heavy; GPU recommended;
+# writes bench_report.json and bench_table.md under runs/bench_compress/).
 autowsp bench --lane compress --model Qwen/Qwen2.5-0.5B \
   --eval math500 --out runs/bench_compress
 
-# Print the certified flags and result tables from a bench output directory.
+# Print the certified flags and result tables from runs/bench_compress/bench_report.json.
 autowsp show-results runs/bench_compress
 
-# Run the local REST API (default: http://127.0.0.1:8765).
+# Run the local REST API (requires [api] extra; default: http://127.0.0.1:8765).
 autowsp serve
 ```
 
