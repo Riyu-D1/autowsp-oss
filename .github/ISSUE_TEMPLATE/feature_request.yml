@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a model, method, benchmark or workflow AutoWSP should support
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the use case and why it matters for editing or compressing open-weight LLMs.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should AutoWSP do? Include example commands, APIs or outputs if you have them.
+    validations:
+      required: true
+  - type: input
+    id: model-method
+    attributes:
+      label: Model or method involved (if any)
+      placeholder: "e.g. Llama-3.2-1B, GPTQ, HQQ, a new benchmark"
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing tools, workarounds, papers or prior art.
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to help implement or test this
