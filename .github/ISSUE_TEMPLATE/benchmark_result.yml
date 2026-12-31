@@ -1,0 +1,50 @@
+name: Benchmark result
+description: Share a reproducible AutoWSP, GPTQ, HQQ or other compression result
+title: "[Benchmark]: "
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing a result. Please include enough detail for someone else to reproduce it, and report negative or mixed results too - they are useful receipts.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: "e.g. Qwen/Qwen2.5-0.5B (exact checkpoint/revision if known)"
+    validations:
+      required: true
+  - type: input
+    id: method
+    attributes:
+      label: Method and settings
+      placeholder: "e.g. AutoWSP / GPTQ / HQQ, bits, group size, calibration set"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command or script
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Perplexity and/or task scores, model size, runtime, and the uncompressed baseline measured the same way.
+      placeholder: "| Method | Bits | Size | WikiText-2 PPL | Notes |"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Hardware, Python version, key library versions, and AutoWSP commit.
+    validations:
+      required: true
+  - type: textarea
+    id: caveats
+    attributes:
+      label: Caveats
+      description: Anything that limits comparison - different calibration data, sequence length, evaluation harness, seed, or known failures.
