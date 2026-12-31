@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use AutoWSP in your work, please cite it using the metadata below."
+title: "AutoWSP"
+type: software
+authors:
+  - family-names: Diwan
+    given-names: Riyansh
+repository-code: "https://github.com/Riyu-D1/autowsp-oss"
+url: "https://github.com/Riyu-D1/autowsp-oss"
+abstract: "AutoWSP is a weight-space programming and compression benchmarking toolkit for open-weight LLMs, with searched, revertible weight-space edits and benchmark receipts against methods such as GPTQ and HQQ."
+keywords:
+  - llm
+  - quantization
+  - model-compression
+  - weight-editing
+  - benchmarking
+version: "0.1.0"
+date-released: "2026-12-31"
