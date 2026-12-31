@@ -1,0 +1,39 @@
+name: Bug report
+description: Report something that is broken or behaves unexpectedly
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps or command to reproduce
+      description: The smallest command, script or configuration that shows the problem. Remove secrets and private paths.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and method
+      placeholder: "e.g. Qwen/Qwen2.5-0.5B, hqq 4-bit"
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, operating system, CPU/GPU, and AutoWSP commit or version.
+      placeholder: "Python 3.11, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: Paste the relevant error or attach the result manifest if it is safe to share.
+      render: shell
